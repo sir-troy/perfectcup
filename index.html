@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfect Cup – Find Your Perfect Coffee Drink</title>
+<meta name="description" content="Answer a few fun questions about taste, caffeine, sweetness and milk, and Kuya Joe’s counter matches you with your perfect café drink. Free, no sign-up.">
+<link rel="canonical" href="https://perfectcup.useful-indeed.com/">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Perfect Cup – Find Your Perfect Coffee Drink">
+<meta property="og:description" content="Answer a few fun questions about taste, caffeine, sweetness and milk, and Kuya Joe’s counter matches you with your perfect café drink. Free, no sign-up.">
+<meta property="og:url" content="https://perfectcup.useful-indeed.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://perfectcup.useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<meta name="version" content="1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="stylesheet" href="useful-indeed/footer.css">
+<script src="version-log.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Kalam:wght@400;700&family=Courier+Prime:wght@400;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1a12;--wood:#7a4a2c;--wood2:#5c3520;--mustard:#e9a93a;--teal:#2f7f7a;--brick:#c4492d;--paper:#f6ecd6;--chalk:#f2efe6;--board:#26332d;--bld:#8aa4b8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#2f5d5a;min-height:100vh;overflow-x:hidden}
+#scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.app{position:relative;z-index:2;max-width:940px;margin:0 auto;padding:14px 14px 70px}
+.hidden{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sign{position:relative;margin-top:26px;background:var(--wood);border:4px solid var(--ink);border-radius:14px;padding:8px 22px 10px;
+  box-shadow:0 6px 0 var(--ink);transform-origin:50% -26px;animation:swing 5s ease-in-out infinite;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 3px,transparent 3px 22px)}
+.sign:before,.sign:after{content:"";position:absolute;top:-30px;width:4px;height:30px;background:repeating-linear-gradient(#2a1a12 0 6px,#8d7b6a 6px 9px)}
+.sign:before{left:28px}.sign:after{right:28px}
+.sign h1{margin:0;font-family:'Lilita One',cursive;font-weight:400;color:#ffe6b0;font-size:clamp(24px,4.4vw,36px);letter-spacing:1px;line-height:1;
+  text-shadow:3px 3px 0 var(--ink)}
+.sign small{display:block;font-family:'Kalam',cursive;color:#f3d9a8;font-size:14px;margin-top:2px}
+@keyframes swing{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.chip{font-family:'Lilita One',cursive;font-size:16px;display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.chip svg{flex:none}
+.chip.on{background:var(--mustard)}
+.chip .vinyl{transition:transform .3s}
+body.playing .chip .vinyl{animation:spin 1.8s linear infinite}
+.vol{width:80px;accent-color:var(--brick)}
+.timepop{position:absolute;right:14px;top:78px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:0 6px 0 var(--ink);padding:10px;z-index:5;width:220px}
+.timepop b{font-family:'Lilita One';font-weight:400;display:block;margin:0 0 6px 4px}
+.timepop button{display:block;width:100%;text-align:left;font-family:'Nunito';font-weight:700;font-size:15px;border:0;background:transparent;padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.timepop button:hover,.timepop button.cur{background:#f1d79f}
+
+/* ---------- chalkboard ---------- */
+.board{position:relative;background:var(--board);color:var(--chalk);font-family:'Kalam',cursive;
+  border:14px solid var(--wood);border-radius:12px;outline:4px solid var(--ink);box-shadow:0 14px 0 rgba(0,0,0,.35);
+  padding:26px 26px 24px;
+  background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.07),transparent 40%),radial-gradient(ellipse at 80% 80%,rgba(255,255,255,.05),transparent 45%),radial-gradient(ellipse at 60% 30%,rgba(255,255,255,.04),transparent 30%)}
+.board .tray{position:absolute;left:30px;right:30px;bottom:-24px;height:12px;background:var(--wood2);border:3px solid var(--ink);border-radius:4px}
+.board .tray i{position:absolute;top:-8px;height:8px;border:2px solid var(--ink);border-radius:3px}
+.chalkh{font-family:'Kalam',cursive;font-weight:700;font-size:clamp(23px,3.8vw,32px);line-height:1.15;margin:0;color:#fff;text-shadow:0 0 1px rgba(255,255,255,.6)}
+.chalk-sub{font-size:17px;color:#cfd8cf;margin-top:4px}
+.uline{display:block;height:8px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8'%3E%3Cpath d='M2 5 Q50 1 100 4 T198 3' stroke='%23e9a93a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;width:220px;max-width:70%}
+
+/* barista + bubble */
+.qhead{display:flex;gap:14px;align-items:flex-end}
+.barista{width:130px;flex:none;margin-bottom:-8px}
+.barista .eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+.barista .m-open{display:none}
+.barista.talking .m-open{display:inline;animation:talk .18s steps(1) infinite}
+.barista.talking .m-closed{animation:talk .18s steps(1) infinite reverse}
+@keyframes talk{0%{opacity:1}50%{opacity:0}}
+body.playing .barista .head{animation:nod .6s ease-in-out infinite alternate;transform-origin:80px 120px}
+@keyframes nod{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(1px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bubble{position:relative;flex:1;background:var(--paper);color:var(--ink);font-family:'Nunito';border:3px solid var(--ink);border-radius:18px;padding:14px 18px;margin-bottom:26px;box-shadow:0 5px 0 var(--ink)}
+.bubble:before{content:"";position:absolute;left:-19px;bottom:14px;border:10px solid transparent;border-right:16px solid var(--ink)}
+.bubble:after{content:"";position:absolute;left:-12px;bottom:16px;border:8px solid transparent;border-right:12px solid var(--paper)}
+.bubble h2{margin:0;font-family:'Lilita One';font-weight:400;font-size:clamp(21px,3.4vw,27px);line-height:1.12;letter-spacing:.3px}
+.bubble p{margin:4px 0 0;font-size:15.5px;color:#5a4334;font-weight:600}
+.who{font-family:'Kalam';font-weight:700;font-size:14px;color:var(--brick);margin-bottom:2px;letter-spacing:.5px;text-transform:uppercase}
+
+/* progress as coffee beans */
+.beans{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.beans span{font-size:16px;margin-left:8px;color:#cfd8cf}
+.bean{width:20px;height:26px}
+.bean ellipse{fill:transparent;stroke:#9fb0a5;stroke-width:2.5;stroke-dasharray:4 3}
+.bean.done ellipse{fill:#a0673f;stroke:#f2efe6;stroke-dasharray:none}
+.bean.now ellipse{fill:var(--mustard);stroke:#fff;stroke-dasharray:none}
+.bean path{stroke:transparent;fill:none;stroke-width:2}
+.bean.done path,.bean.now path{stroke:var(--ink)}
+
+/* options = pinned paper tickets */
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px 14px;margin:20px 0 24px}
+.opt{-webkit-tap-highlight-color:transparent;position:relative;font-family:'Nunito';text-align:left;display:flex;gap:10px;align-items:center;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-radius:8px;padding:14px 12px 12px;cursor:pointer;box-shadow:3px 5px 0 #141c18;
+  transition:transform .12s, background .15s}
+.opt:nth-child(odd){transform:rotate(-1.2deg)}.opt:nth-child(even){transform:rotate(1deg)}
+.opt:nth-child(3n){transform:rotate(-.4deg)}
+.opt:before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--brick);border:2.5px solid var(--ink);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+@media(hover:hover){.opt:hover{transform:rotate(0) translateY(-3px) scale(1.02)}}
+.opt svg{flex:none}
+.opt b{display:block;font-size:16.5px;font-weight:800;line-height:1.15}
+.opt small{display:block;font-size:13.5px;color:#6b5243;line-height:1.25;margin-top:2px;font-weight:600}
+.opt.sel{background:var(--mustard)}
+.opt.sel:after{content:"GOT IT";position:absolute;right:-6px;bottom:-10px;font-family:'Lilita One';font-size:13px;color:var(--brick);border:2.5px solid var(--brick);border-radius:6px;padding:0 6px;background:var(--paper);transform:rotate(-10deg)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* buttons */
+.btn{font-family:'Lilita One',cursive;font-size:19px;letter-spacing:.5px;border:3px solid var(--ink);border-radius:12px;padding:10px 22px;background:var(--mustard);color:var(--ink);
+  cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .08s, box-shadow .08s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.paper{background:var(--paper)}
+.btn.brick{background:var(--brick);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 5px 0 var(--ink)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:end}
+.intro .barista{width:220px;margin:0}
+.intro .bubble{margin-bottom:40px}
+.intro .bubble h2{font-size:clamp(24px,4vw,32px)}
+.intro .bubble p{font-size:16.5px;line-height:1.45}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 22px}
+.howto div{border:2px dashed #9fb0a5;border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.3;color:#e6ece6}
+.howto b{display:block;font-size:20px;color:var(--mustard)}
+@media(max-width:680px){.intro{grid-template-columns:1fr;justify-items:center}.intro .barista{width:170px}.intro .bubble{margin-bottom:12px}.intro .bubble:before,.intro .bubble:after{display:none}.howto{grid-template-columns:1fr}
+  .qhead .barista{width:90px}.board{padding:20px 14px}}
+
+/* ---------- result ---------- */
+.res{display:grid;grid-template-columns:350px 1fr;gap:26px;align-items:start}
+@media(max-width:760px){.res{grid-template-columns:1fr;justify-items:center}}
+.receipt-wrap{position:relative;width:100%;max-width:350px;animation:print 1.6s steps(16) both}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -20px 0)}}
+.receipt{position:relative;background:#fbf8f1;color:#222;font-family:'Courier Prime',monospace;font-size:14.5px;padding:20px 20px 16px;transform:rotate(-1.2deg);
+  box-shadow:6px 8px 0 rgba(0,0,0,.35)}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;
+  background:linear-gradient(135deg,#fbf8f1 6px,transparent 0) 0 0/12px 12px,linear-gradient(225deg,#fbf8f1 6px,transparent 0) 0 0/12px 12px}
+.receipt h3{font-family:'Lilita One';font-weight:400;font-size:24px;text-align:center;margin:0;letter-spacing:1px}
+.receipt .c{text-align:center}
+.receipt hr{border:0;border-top:2px dashed #777;margin:10px 0}
+.receipt .row{display:flex;gap:8px}
+.receipt .row .k{width:76px;flex:none;font-weight:700}
+.receipt .item{font-weight:700;font-size:17px;text-transform:uppercase;line-height:1.2}
+.receipt .say{font-size:17px;line-height:1.35;font-weight:700;background:#fff2c9;padding:8px;border:2px solid #222;margin:6px 0}
+.barcode{height:44px;margin:10px auto 4px;width:85%;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 7px,transparent 7px 9px,#222 9px 10px,transparent 10px 13px)}
+.copyrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.copyrow .btn{font-size:16px;padding:6px 14px}
+.copymsg{font-family:'Nunito';font-weight:800;color:var(--teal);font-size:14px}
+.res-right .chalkh{font-size:clamp(28px,4.6vw,40px)}
+.cupstage{display:flex;gap:14px;align-items:center}
+.cupstage svg{flex:none}
+.plain{font-size:19px;color:#e6ece6;line-height:1.35;margin:6px 0 0}
+.lvl{display:inline-block;font-family:'Lilita One';font-size:14px;letter-spacing:.5px;background:var(--teal);color:#fff;border:2.5px solid var(--ink);border-radius:6px;padding:1px 10px;transform:rotate(-2deg)}
+.note{background:var(--paper);color:var(--ink);font-family:'Nunito';border:3px solid var(--ink);border-radius:8px;padding:12px 16px;margin-top:16px;box-shadow:3px 5px 0 #141c18;position:relative}
+.note:before{content:"";position:absolute;top:-10px;left:24px;width:56px;height:18px;background:rgba(233,169,58,.75);border:2px solid rgba(42,26,18,.4);transform:rotate(-4deg)}
+.note h4{margin:0 0 6px;font-family:'Lilita One';font-weight:400;font-size:19px;letter-spacing:.3px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:0 0 5px;line-height:1.35;font-weight:600;font-size:15px}
+.note.warn{background:#ffe1d6}
+.note.pro{background:#dcefe9}
+.sec{margin-top:26px}
+.sec>h3{font-family:'Kalam';font-weight:700;font-size:24px;margin:0 0 12px;color:#fff}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.alts .opt{flex-direction:column;align-items:flex-start;gap:2px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gloss div{border:2px dashed #9fb0a5;border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.25;color:#e6ece6}
+.gloss b{display:block;color:var(--mustard);font-size:17px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.disclaimer{font-family:'Nunito';font-size:13px;color:#b9c6bd;text-align:center;margin-top:18px;line-height:1.45}
+.fadein{animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- scene animation ---------- */
+#scene *{transform-box:fill-box}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+.jeep{animation:drive 17s linear infinite;animation-delay:-4s}
+.jeep2{animation:drive2 23s linear infinite;animation-delay:-14s}
+@keyframes drive{0%{transform:translateX(-420px)}100%{transform:translateX(1750px)}}
+@keyframes drive2{0%{transform:translateX(1750px)}100%{transform:translateX(-420px)}}
+.wheel{animation:spin .5s linear infinite;transform-origin:center}
+.jeep .body{animation:bump .35s ease-in-out infinite alternate}
+@keyframes bump{to{transform:translateY(-2px)}}
+.steam path{animation:steam 3s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleX(.8)}40%{opacity:.85}100%{opacity:0;transform:translateY(-30px) scaleX(1.3)}}
+.needle{transform-origin:0 0!important;transform-box:view-box!important;animation:needle 2.6s ease-in-out infinite alternate}
+@keyframes needle{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
+.lamp{animation:sway 6s ease-in-out infinite;transform-box:view-box!important}
+@keyframes sway{0%,100%{transform:rotate(1.3deg)}50%{transform:rotate(-1.3deg)}}
+.tail{animation:tail 3s ease-in-out infinite;transform-origin:0% 100%}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.catbody{animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:scaleY(1.04)}}
+.zz text{animation:zz 3.6s ease-in-out infinite;opacity:0}
+.zz text:nth-child(2){animation-delay:1.2s}.zz text:nth-child(3){animation-delay:2.4s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(18px,-40px)}}
+.star{animation:twinkle 2.5s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+.bird{animation:fly 26s linear infinite}
+@keyframes fly{from{transform:translate(-200px,0)}to{transform:translate(1500px,-60px)}}
+.wing{animation:flap .35s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flap{to{transform:scaleY(-.6)}}
+.mote{animation:mote 9s ease-in-out infinite}
+@keyframes mote{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(30px,-40px);opacity:.9}}
+.neon{animation:flicker 7s infinite}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.vinylspin{transform-origin:center}
+body.playing .vinylspin{animation:spin 1.8s linear infinite}
+.notes path,.notes g{opacity:0}
+body.playing .notes>g{animation:notefly 3.6s ease-out infinite}
+body.playing .notes>g:nth-child(2){animation-delay:1.2s}
+body.playing .notes>g:nth-child(3){animation-delay:2.4s}
+@keyframes notefly{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(-60px,-120px) rotate(-20deg)}}
+body.playing .horn{animation:pulse .3s ease-in-out infinite alternate;transform-origin:10% 90%}
+@keyframes pulse{to{transform:scale(1.03)}}
+.raysg polygon{animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{50%{opacity:.6}}
+/* per-phase visibility */
+.stars,.moon,.bwin,.lampglow,.rays,.birds,.motes,.beam,.zz,.neonglow,.sun{transition:opacity 1.5s}
+.stars,.moon,.bwin,.beam,.zz{opacity:0}
+body[data-phase=night] .stars,body[data-phase=dawn] .stars{opacity:1}
+body[data-phase=night] .moon,body[data-phase=dawn] .moon{opacity:1}
+body[data-phase=night] .bwin,body[data-phase=dawn] .bwin{opacity:1}
+body[data-phase=sunset] .bwin{opacity:.55}
+body[data-phase=night] .beam,body[data-phase=dawn] .beam,body[data-phase=sunset] .beam{opacity:1}
+body[data-phase=night] .zz,body[data-phase=dawn] .zz,body[data-phase=afternoon] .zz{opacity:1}
+.sun{opacity:1}body[data-phase=night] .sun,body[data-phase=dawn] .sun{opacity:0}
+.lampglow{opacity:.12}
+body[data-phase=night] .lampglow,body[data-phase=dawn] .lampglow{opacity:1}
+body[data-phase=sunrise] .lampglow,body[data-phase=sunset] .lampglow{opacity:.6}
+.rays{opacity:0}
+body[data-phase=morning] .rays{opacity:.55}body[data-phase=afternoon] .rays{opacity:.3}
+body[data-phase=sunrise] .rays{opacity:.35}body[data-phase=sunset] .rays{opacity:.5}
+.birds{opacity:0}body[data-phase=sunrise] .birds,body[data-phase=morning] .birds{opacity:1}
+.motes{opacity:0}body[data-phase=morning] .motes,body[data-phase=afternoon] .motes{opacity:1}
+.neonglow{opacity:.25}body[data-phase=night] .neonglow,body[data-phase=dawn] .neonglow{opacity:1}
+body[data-phase=night] .clouds,body[data-phase=dawn] .clouds{opacity:.18}
+
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.slidein{animation:slidein .3s ease-out both}
+@keyframes slidein{from{opacity:.35;transform:translateX(16px)}to{opacity:1;transform:none}}
+.opt.sel{transform:rotate(0) scale(1.02)}
+/* intro buttons */
+.introbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.introbtns .btn{display:flex;align-items:center;gap:8px}
+.menuhint{text-align:center;font-size:16px;color:#cfd8cf;margin:12px 0 0}
+.menuhint a{color:var(--mustard)}
+.menutag{display:inline-block;margin-top:12px;font-family:'Nunito';font-weight:800;font-size:13.5px;background:var(--mustard);color:var(--ink);border:2.5px solid var(--ink);border-radius:8px;padding:3px 10px}
+/* menu picker */
+.msearch{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;box-shadow:0 4px 0 #141c18;position:sticky;top:8px;z-index:4;margin-top:4px}
+.msearch input{flex:1;border:0;outline:0;font-family:'Nunito';font-weight:700;font-size:17px;padding:8px 0;background:transparent;color:var(--ink);min-width:0}
+.mtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+.mcount{font-size:18px;font-weight:700;color:var(--mustard);margin-right:auto}
+.minibtn{font-family:'Nunito';font-weight:800;font-size:14px;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pastebox{background:rgba(255,255,255,.06);border:2px dashed #9fb0a5;border-radius:12px;padding:10px;margin:8px 0}
+.pastebox textarea{width:100%;font-family:'Nunito';font-size:15px;border:3px solid var(--ink);border-radius:10px;padding:10px;resize:vertical;margin-bottom:8px}
+.mres{font-family:'Nunito';font-weight:800;color:var(--mustard);margin-left:8px}
+.mlist{margin:6px 0 16px}
+.mcat{font-weight:700;font-size:20px;color:#fff;margin:14px 0 6px;border-bottom:2px dashed #55665c}
+.mrow{display:flex;align-items:center;gap:12px;background:var(--paper);color:var(--ink);font-family:'Nunito';border:2.5px solid var(--ink);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.mrow input{position:absolute;opacity:0;pointer-events:none}
+.mrow .tick{flex:none;width:26px;height:26px;border:3px solid var(--ink);border-radius:7px;background:#fff;position:relative}
+.mrow.on{background:var(--mustard)}
+.mrow.on .tick:after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.mname{flex:1;min-width:0}
+.mname b{display:block;font-size:16px;line-height:1.2}
+.mname small{display:block;font-size:13px;color:#6b5243;font-weight:700}
+.mx{flex:none;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--brick);font-weight:800}
+.madd{display:block;width:100%;text-align:left;font-family:'Nunito';font-size:16px;background:#dcefe9;color:var(--ink);border:3px dashed var(--ink);border-radius:10px;padding:12px;margin:10px 0;cursor:pointer;font-weight:700}
+.empty{color:#cfd8cf;font-size:18px}
+/* ---------- MOBILE FIRST ---------- */
+@media(max-width:700px){
+ .app{padding:calc(6px + env(safe-area-inset-top)) 10px 0}
+ .top{flex-wrap:nowrap;align-items:flex-start;margin-bottom:0}
+ .sign{margin-top:24px;padding:6px 12px 7px;border-width:3px}
+ .sign:before,.sign:after{top:-28px;height:28px}
+ .sign h1{font-size:19px;letter-spacing:.5px}
+ .sign small{display:none}
+ .ctrls{gap:8px;margin-top:20px;flex-wrap:nowrap}
+ .chip{padding:6px;border-width:3px}
+ .chip span{display:none}
+ .vol{display:none}
+ .timepop{top:72px;right:10px}
+ .board{margin-top:120px;border-width:10px;padding:14px 12px 0;outline-width:3px}
+ .board .tray{display:none}
+ .beans{gap:2px}.beans .bean{width:13px;height:18px}.beans span{font-size:15px;margin-left:6px}
+ .qhead{gap:8px}
+ .qhead .barista{width:74px;margin-bottom:-4px}
+ .bubble{padding:10px 12px;margin-bottom:14px;border-radius:14px}
+ .bubble h2{font-size:19px}
+ .bubble p{font-size:14px}
+ .bubble:before{left:-17px;bottom:12px}.bubble:after{left:-10px;bottom:14px}
+ .opts{grid-template-columns:1fr 1fr;gap:16px 10px;margin:14px 0 16px}
+ .opt{flex-direction:column;text-align:center;padding:16px 8px 12px;gap:6px;min-height:118px;justify-content:center}
+ .opt b{font-size:15.5px}.opt small{font-size:12.5px}
+ .opt.sel:after{right:-4px;bottom:-9px;font-size:12px}
+ .nav{position:sticky;bottom:0;z-index:5;background:var(--board);margin:0 -12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:2px dashed #55665c}
+ .nav .btn{flex:1;padding:12px 10px}
+ .intro{grid-template-columns:1fr;justify-items:center;gap:6px}.intro .barista{width:150px}
+ .intro .bubble{margin-bottom:6px}.intro .bubble:before,.intro .bubble:after{display:none}
+ .howto{grid-template-columns:1fr;gap:8px;margin:14px 0}
+ .howto div{font-size:16px}
+ .introbtns{flex-direction:column;padding-bottom:16px}
+ .introbtns .btn{justify-content:center;width:100%}
+ .res{gap:18px}
+ .receipt{transform:none}
+ .cupstage{flex-direction:column;text-align:center}
+ .alts{grid-template-columns:1fr}
+ .actions{padding-bottom:20px}
+ .actions .btn{flex:1}
+ .msearch{top:4px}
+ .mtools .mcount{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<style>
+.ui-guide{position:relative;z-index:2;max-width:1080px;margin:40px auto 0;padding:32px;background:#fffaf0;border:1px solid #e3cfb3;border-radius:18px;box-sizing:border-box;color:#2a1a12;font-family:system-ui,sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text;text-align:left}
+.ui-guide h2{font-family:Georgia,serif;font-weight:700;font-size:22px;margin:0 0 12px;color:#2a1a12;text-transform:none;letter-spacing:0}
+.ui-guide p,.ui-guide li{color:#2a1a12;opacity:.88;max-width:78ch;margin:0;font-size:15px}
+.ui-guide ol{margin:0 0 28px;padding-left:22px;display:grid;gap:6px}
+.ui-guide details{border-top:1px solid #e3cfb3;padding:12px 0}
+.ui-guide details:last-of-type{border-bottom:1px solid #e3cfb3}
+.ui-guide summary{cursor:pointer;font-weight:600;color:#2a1a12}
+.ui-guide details p{margin-top:6px}
+.ui-guide .ui-note{font-size:13px;color:#6b5444;opacity:1;margin-top:16px}
+.ui-foot{position:relative;z-index:2;margin:20px auto 28px;max-width:1080px;background:#fffaf0;color:#2a1a12;border:1px solid #e3cfb3;border-radius:16px;padding-left:18px;padding-right:18px}
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4427223480429053"
+     crossorigin="anonymous"></script>
+</head>
+<body data-phase="morning">
+
+<!-- =================== ANIMATED COFFEE SHOP =================== -->
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset=".55"/><stop id="s2" offset="1"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunglow"><stop id="sg0" offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop id="r0" offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+  <pattern id="brick" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#8e4a32"/><path d="M0 20h80M0 40h80M40 0v20M0 20v20M80 20v20" stroke="#6e3523" stroke-width="3"/></pattern>
+  <pattern id="planks" width="60" height="280" patternUnits="userSpaceOnUse"><rect width="60" height="280" fill="#7a4a2c"/><path d="M0 0v280" stroke="#4e2c18" stroke-width="4"/><path d="M20 40q6 20 0 40M44 150q-6 18 0 36" stroke="#6a3d22" stroke-width="2" fill="none"/></pattern>
+  <clipPath id="win"><rect x="190" y="120" width="1220" height="430"/></clipPath>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+ </defs>
+
+ <!-- back wall -->
+ <rect x="-200" y="0" width="2000" height="1600" fill="#2f5d5a"/>
+ <rect x="0" y="40" width="190" height="560" fill="url(#brick)"/>
+ <rect x="1410" y="40" width="190" height="560" fill="url(#brick)"/>
+
+ <!-- window view -->
+ <g clip-path="url(#win)">
+  <rect x="190" y="120" width="1220" height="430" fill="url(#sky)"/>
+  <g class="stars" id="stars"></g>
+  <g class="moon" id="moon" transform="translate(1180,200)"><circle r="34" fill="#fff6d6" stroke="#2a1a12" stroke-width="4"/><circle cx="14" cy="-8" r="30" fill="#2a3566" opacity=".9"/></g>
+  <g class="sun" id="sunG"><circle id="sunglowc" r="110" fill="url(#sunglow)"/><circle id="sun" r="42" fill="#ffd23f" stroke="#2a1a12" stroke-width="4"/></g>
+  <g class="clouds">
+   <g class="cloud" style="animation-duration:70s;animation-delay:-20s"><path d="M300 210c-30 0-36-34-8-40 4-26 44-30 54-8 20-14 52 0 46 24 26 4 22 24 0 24z" fill="#fff" stroke="#2a1a12" stroke-width="4"/></g>
+   <g class="cloud" style="animation-duration:95s;animation-delay:-60s"><path d="M200 290c-24 0-28-26-6-30 4-20 34-22 42-6 16-10 40 0 36 18 20 4 18 18 0 18z" fill="#fff" stroke="#2a1a12" stroke-width="4"/></g>
+   <g class="cloud" style="animation-duration:80s;animation-delay:-5s"><path d="M100 170c-20 0-24-22-4-26 3-16 28-18 34-4 14-8 34 0 30 14 16 4 14 16 0 16z" fill="#fff" stroke="#2a1a12" stroke-width="4"/></g>
+  </g>
+  <g class="birds">
+   <g class="bird" style="animation-delay:-3s"><g transform="translate(200,230)"><path class="wing" d="M0 0q8-10 16 0" stroke="#2a1a12" stroke-width="3" fill="none"/><path class="wing" d="M16 0q8-10 16 0" stroke="#2a1a12" stroke-width="3" fill="none"/></g></g>
+   <g class="bird" style="animation-delay:-9s;animation-duration:30s"><g transform="translate(150,270)"><path class="wing" d="M0 0q6-8 12 0" stroke="#2a1a12" stroke-width="3" fill="none"/><path class="wing" d="M12 0q6-8 12 0" stroke="#2a1a12" stroke-width="3" fill="none"/></g></g>
+  </g>
+  <g id="skyline"></g>
+  <!-- street -->
+  <rect x="190" y="505" width="1220" height="50" fill="#5b5f6a"/>
+  <rect x="190" y="498" width="1220" height="10" fill="#9aa0a8" stroke="#2a1a12" stroke-width="3"/>
+  <path d="M190 530h1220" stroke="#e9d27a" stroke-width="4" stroke-dasharray="30 26"/>
+  <g transform="translate(0,420)"><g class="jeep" id="jeep"></g></g>
+  <g transform="translate(0,430)"><g class="jeep2" id="jeep2"></g></g>
+  <!-- street lamp -->
+  <g><path d="M760 500V330q0-14 14-14h30" stroke="#2a1a12" stroke-width="7" fill="none"/><path d="M790 314h34l-6 14h-22z" fill="#3c4250" stroke="#2a1a12" stroke-width="3"/>
+   <ellipse class="beam" cx="807" cy="420" rx="60" ry="100" fill="url(#glow)"/></g>
+  <!-- neon sign -->
+  <g transform="translate(1250,150)">
+   <rect class="neonglow" x="-10" y="-8" width="160" height="72" rx="16" fill="#ff5a4a" opacity=".5" filter="url(#blur8)"/>
+   <g class="neon"><rect x="0" y="0" width="140" height="56" rx="12" fill="#2a1a12" stroke="#ff8a6a" stroke-width="5"/>
+   <text x="70" y="40" font-family="Lilita One, sans-serif" font-size="34" text-anchor="middle" fill="#ffd0c0" stroke="#ff5a4a" stroke-width="1.5">OPEN</text></g>
+  </g>
+  <!-- awning edge -->
+  <g id="awning"></g>
+ </g>
+ <!-- window frame -->
+ <rect x="190" y="120" width="1220" height="430" fill="none" stroke="#2a1a12" stroke-width="22"/>
+ <rect x="190" y="120" width="1220" height="430" fill="none" stroke="#a06a3e" stroke-width="12"/>
+ <path d="M495 120v430M800 120v430M1105 120v430" stroke="#2a1a12" stroke-width="14"/>
+ <path d="M495 120v430M800 120v430M1105 120v430" stroke="#a06a3e" stroke-width="6"/>
+ <path d="M250 160l60-30M560 160l40-24M870 170l50-30M1160 160l40-22" stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+ <!-- sun rays into room -->
+ <g class="rays" id="rays" style="mix-blend-mode:screen"><g class="raysg">
+  <polygon points="300,120 470,120 900,900 600,900" fill="url(#rayG)"/>
+  <polygon points="560,120 690,120 1120,900 870,900" fill="url(#rayG)" style="animation-delay:-2s"/>
+  <polygon points="860,120 950,120 1360,900 1180,900" fill="url(#rayG)" style="animation-delay:-4s"/>
+ </g></g>
+ <!-- dust motes -->
+ <g class="motes" fill="#fff8d0">
+  <circle class="mote" cx="560" cy="380" r="3"/><circle class="mote" cx="700" cy="470" r="2.5" style="animation-delay:-3s"/><circle class="mote" cx="980" cy="420" r="3" style="animation-delay:-5s"/><circle class="mote" cx="1100" cy="520" r="2" style="animation-delay:-7s"/><circle class="mote" cx="420" cy="300" r="2.5" style="animation-delay:-2s"/>
+ </g>
+
+ <!-- left wall: chalk menu -->
+ <g transform="translate(22,150)">
+  <rect width="150" height="230" rx="6" fill="#26332d" stroke="#5c3520" stroke-width="10"/>
+  <rect width="150" height="230" rx="6" fill="none" stroke="#2a1a12" stroke-width="3"/>
+  <text x="75" y="38" font-family="Kalam" font-weight="700" font-size="24" fill="#f2efe6" text-anchor="middle">MENU</text>
+  <g stroke="#cfd8cf" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M20 66h70M110 66h18M20 96h60M110 96h18M20 126h76M110 126h18M20 156h54M110 156h18"/></g>
+  <path d="M30 196q20-14 40 0t40 0" stroke="#e9a93a" stroke-width="3" fill="none"/>
+ </g>
+ <!-- right wall: shelf -->
+ <g transform="translate(1426,150)">
+  <rect x="0" y="90" width="160" height="14" fill="#5c3520" stroke="#2a1a12" stroke-width="3"/>
+  <rect x="0" y="210" width="160" height="14" fill="#5c3520" stroke="#2a1a12" stroke-width="3"/>
+  <g stroke="#2a1a12" stroke-width="3">
+   <path d="M14 50h34v34a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z" fill="#e9a93a"/><path d="M48 58h6a8 8 0 0 1 0 16h-6" fill="none"/>
+   <path d="M70 44h40v46H70z" fill="#f2efe6"/><path d="M76 44v-8h28v8" fill="#c4492d"/><text x="90" y="74" font-family="Lilita One" font-size="14" text-anchor="middle" fill="#2a1a12" stroke="none">BEANS</text>
+   <path d="M120 62h30l-4 28h-22z" fill="#c4492d"/><path d="M135 62c-10-26 8-34 0-48M135 62c10-20 26-18 22-36" fill="none" stroke="#3f7a3a" stroke-width="4"/>
+   <ellipse cx="128" cy="22" rx="9" ry="5" fill="#6fae5a"/><ellipse cx="152" cy="30" rx="9" ry="5" fill="#6fae5a"/><ellipse cx="138" cy="40" rx="8" ry="4.5" fill="#6fae5a"/>
+   <path d="M16 170h30v40H16zM56 160h30v50H56z" fill="#2f7f7a"/><path d="M96 176h50v34H96z" fill="#f2efe6"/>
+   <path d="M30 104c-4 30 10 40 0 70M30 140c10 6 14 0 18-6" stroke="#3f7a3a" stroke-width="4" fill="none"/>
+   <ellipse cx="22" cy="130" rx="8" ry="5" fill="#6fae5a"/><ellipse cx="38" cy="160" rx="8" ry="5" fill="#6fae5a"/>
+  </g>
+ </g>
+
+ <!-- ceiling + lamps -->
+ <rect width="1600" height="44" fill="#3a2416"/>
+ <path d="M0 44h1600" stroke="#2a1a12" stroke-width="6"/>
+ <g id="lamps"></g>
+
+ <!-- back counter wall (wainscot) -->
+ <rect x="0" y="550" width="1600" height="60" fill="#3b6f6b"/>
+ <path d="M0 550h1600" stroke="#2a1a12" stroke-width="6"/>
+
+ <!-- espresso machine -->
+ <g transform="translate(60,436)" stroke="#2a1a12" stroke-width="4" stroke-linejoin="round">
+  <path d="M60 22h22v18H60zM100 18h24v22h-24zM142 22h22v18h-22z" fill="#f2efe6"/>
+  <rect x="0" y="40" width="290" height="134" rx="16" fill="#c4492d"/>
+  <rect x="0" y="40" width="290" height="28" rx="12" fill="#9e3420"/>
+  <text x="145" y="61" font-family="Lilita One" font-size="17" text-anchor="middle" fill="#ffe6b0" stroke="none" letter-spacing="2">KUYA JOE'S</text>
+  <rect x="18" y="78" width="254" height="40" rx="8" fill="#d8dde3"/>
+  <circle cx="145" cy="98" r="15" fill="#fff"/>
+  <g transform="translate(145,98)"><path class="needle" d="M0 0L0 -11" stroke="#c4492d" stroke-width="3"/></g>
+  <rect x="48" y="118" width="44" height="16" rx="4" fill="#8d99a6"/><rect x="198" y="118" width="44" height="16" rx="4" fill="#8d99a6"/>
+  <path d="M48 128h-34" stroke-width="9" stroke-linecap="round"/><path d="M242 128h34" stroke-width="9" stroke-linecap="round"/>
+  <path d="M58 146h24l-3 16h-18z" fill="#fff"/><path d="M208 146h24l-3 16h-18z" fill="#fff"/>
+  <path d="M70 134v12M220 134v12" stroke="#6a3d22" stroke-width="3" stroke-dasharray="3 3"/>
+  <rect x="16" y="160" width="258" height="12" rx="3" fill="#8d99a6"/>
+  <path d="M282 80q14 6 10 60" fill="none" stroke-width="6"/>
+  <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8">
+   <path d="M292 130q-10-14 0-26q10-12 0-24"/><path d="M70 136q-8-12 0-22q8-10 0-20"/><path d="M220 136q-8-12 0-22q8-10 0-20"/>
+  </g>
+ </g>
+ <!-- cake dome -->
+ <g transform="translate(380,520)" stroke="#2a1a12" stroke-width="4">
+  <path d="M10 82h110" stroke-width="6"/><path d="M65 82v-6" />
+  <path d="M30 76h70v-26H30z" fill="#f2d3a0"/><path d="M30 60h70" stroke="#c4492d" stroke-width="5"/><path d="M30 50h70v-6H30z" fill="#fff"/><circle cx="65" cy="38" r="6" fill="#c4492d"/>
+  <path d="M16 78C16 20 114 20 114 78" fill="rgba(255,255,255,.25)"/><circle cx="65" cy="22" r="6" fill="#d8dde3"/>
+ </g>
+
+ <!-- gramophone -->
+ <g transform="translate(1180,452)" stroke="#2a1a12" stroke-width="4" stroke-linejoin="round">
+  <g class="notes" fill="#ffe6b0" stroke="#2a1a12" stroke-width="3">
+   <g transform="translate(200,-40)"><path d="M0 0v-26l14-4v22" fill="none"/><ellipse cx="-4" cy="2" rx="6" ry="4.5"/><ellipse cx="10" cy="-6" rx="6" ry="4.5"/></g>
+   <g transform="translate(170,-20)"><path d="M0 0v-24" fill="none"/><path d="M0 -24q10 4 8 14" fill="none"/><ellipse cx="-4" cy="2" rx="6" ry="4.5"/></g>
+   <g transform="translate(230,-10)"><path d="M0 0v-24l14-4v22" fill="none"/><ellipse cx="-4" cy="2" rx="6" ry="4.5"/><ellipse cx="10" cy="-6" rx="6" ry="4.5"/></g>
+  </g>
+  <rect x="0" y="104" width="190" height="54" rx="6" fill="#7a4a2c"/>
+  <rect x="12" y="116" width="166" height="30" rx="4" fill="#a0673f"/>
+  <circle cx="160" cy="131" r="7" fill="#e9a93a"/>
+  <g transform="translate(80,100) scale(1 .26)"><g class="vinylspin"><circle r="66" fill="#1d1d1d"/><circle r="50" fill="none" stroke="#444" stroke-width="3"/><circle r="22" fill="#c4492d"/><path d="M-60 0h22" stroke="#666" stroke-width="5"/></g></g>
+  <path d="M150 104v-22" stroke-width="6"/>
+  <g class="horn"><path d="M146 86Q136 30 168 -10L250 -30Q236 50 160 88Z" fill="#e2a83a"/>
+   <ellipse cx="209" cy="-20" rx="44" ry="16" transform="rotate(-14 209 -20)" fill="#8a5a1a"/>
+   <path d="M156 70Q150 30 180 0" fill="none" stroke="#fff3c4" stroke-width="4" opacity=".7"/></g>
+  <path d="M150 86L104 98" stroke-width="5"/>
+ </g>
+
+ <!-- cat -->
+ <g transform="translate(1410,540)" stroke="#2a1a12" stroke-width="4" stroke-linejoin="round">
+  <path class="tail" d="M150 66q34-2 30-40" fill="none" stroke="#2a1a12" stroke-width="12" stroke-linecap="round"/>
+  <path class="tail" d="M150 66q34-2 30-40" fill="none" stroke="#e08a3a" stroke-width="6" stroke-linecap="round"/>
+  <path class="catbody" d="M40 70c0-38 40-50 80-42 28 6 36 26 34 42z" fill="#e08a3a"/>
+  <path d="M86 40q6 14 0 30M110 36q6 14 0 32" stroke="#b9661f" fill="none" stroke-width="4"/>
+  <circle cx="44" cy="50" r="26" fill="#e08a3a"/>
+  <path d="M24 34l-2-24 18 14zM58 28l12-20 4 24z" fill="#e08a3a"/>
+  <path d="M30 50q5 4 10 0M50 50q5 4 10 0" fill="none" stroke-width="3"/>
+  <ellipse cx="45" cy="58" rx="3" ry="2" fill="#2a1a12"/>
+  <g class="zz" font-family="Lilita One" font-size="18" fill="#f2efe6" stroke="none"><text x="66" y="16">z</text><text x="78" y="4">z</text><text x="90" y="-8">Z</text></g>
+ </g>
+
+ <!-- front counter -->
+ <rect x="0" y="606" width="1600" height="18" fill="#a0673f"/>
+ <path d="M0 606h1600M0 624h1600" stroke="#2a1a12" stroke-width="5"/>
+ <rect x="0" y="624" width="1600" height="1000" fill="url(#planks)"/>
+ <rect x="0" y="624" width="1600" height="24" fill="#000" opacity=".25"/>
+
+ <!-- lighting -->
+ <rect id="tint" width="1600" height="1600" fill="#000" opacity="0" style="mix-blend-mode:multiply;transition:fill 1.5s, opacity 1.5s"/>
+ <g id="glows" style="mix-blend-mode:screen"></g>
+</svg>
+
+<!-- =================== APP =================== -->
+<div class="app">
+ <div class="top">
+  <div class="sign"><h1>THE PERFECT CUP</h1><small>Kuya Joe's drink-matching counter</small></div>
+  <div class="ctrls">
+   <button class="chip" id="timeChip" title="Change the time of day"></button>
+   <button class="chip" id="musicBtn" title="Play / pause café jazz"></button>
+   <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+  </div>
+ </div>
+ <div class="timepop hidden" id="timePop"></div>
+
+ <main class="board" id="board"><div class="tray"><i style="left:30px;width:40px;background:#fff"></i><i style="left:80px;width:26px;background:#e9a93a"></i></div><div id="view"></div></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+
+/* ================= ICONS (hand-drawn style SVG, no emoji) ================= */
+const IS='stroke="#2a1a12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const I={
+ sprout:'<path d="M24 42V24" fill="none"/><path d="M24 27c-10 0-15-6-15-13 9 0 15 4 15 13z" fill="#7fb069"/><path d="M24 23c0-9 6-14 15-14 0 9-6 14-15 14z" fill="#9ccc65"/><path d="M14 42h20" fill="none"/>',
+ mug:'<path d="M9 16h25v16a8 8 0 0 1-8 8h-9a8 8 0 0 1-8-8z" fill="#f5e6c8"/><path d="M34 20h4a5 5 0 0 1 0 10h-4" fill="none"/><path d="M17 5c-2 3 2 5 0 8M26 5c-2 3 2 5 0 8" fill="none"/>',
+ badge:'<path d="M15 30l-4 14 7-3 5 5 2-12M33 30l4 14-7-3-5 5" fill="#c4492d"/><circle cx="24" cy="20" r="14" fill="#e9a93a"/><path d="M24 11l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z" fill="#fff3d0"/>',
+ glasses:'<circle cx="14" cy="26" r="8" fill="#cfe8e6"/><circle cx="34" cy="26" r="8" fill="#cfe8e6"/><path d="M22 25q2-2 4 0M6 24L3 17M42 24l3-7" fill="none"/>',
+ bean:'<ellipse cx="24" cy="24" rx="12" ry="18" transform="rotate(30 24 24)" fill="#6b3e26"/><path d="M15 13c10 6-2 16 18 22" fill="none" stroke="#e9c79a"/>',
+ teabag:'<path d="M24 3v12" fill="none"/><path d="M13 19l11-5 11 5v19a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="#c9b27c"/><rect x="18" y="25" width="12" height="9" fill="#fff"/>',
+ choco:'<rect x="10" y="7" width="28" height="35" rx="3" fill="#6b3e26"/><path d="M10 19h28M10 30h28M24 7v35" fill="none" stroke="#3e2112"/><path d="M10 26l28-12v28H10z" fill="#c4492d"/><path d="M10 26l28-12" fill="none"/>',
+ bottle:'<path d="M18 4h12v6l4 6v24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V16l4-6z" fill="#fff"/><path d="M14 23h20v9H14z" fill="#2f7f7a"/>',
+ strawberry:'<path d="M24 14c10 0 16 4 14 12s-8 16-14 16-12-8-14-16 4-12 14-12z" fill="#d9483b"/><path d="M15 13l9 4 9-4-4-5-5 3-5-3z" fill="#7fb069"/><g fill="#ffe08a" stroke="none"><circle cx="18" cy="24" r="1.4"/><circle cx="26" cy="22" r="1.4"/><circle cx="31" cy="28" r="1.4"/><circle cx="21" cy="32" r="1.4"/><circle cx="27" cy="35" r="1.4"/></g>',
+ dice:'<rect x="8" y="8" width="32" height="32" rx="7" fill="#fff"/><g fill="#2a1a12"><circle cx="17" cy="17" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="31" cy="31" r="3"/></g>',
+ flame:'<path d="M24 44c-9 0-14-6-14-13 0-8 7-11 8-20 5 3 6 8 6 8s3-4 2-11c8 5 12 14 12 22 0 8-5 14-14 14z" fill="#e9a93a"/><path d="M24 44c-4 0-6-3-6-6 0-4 4-6 5-10 4 3 7 6 7 10 0 3-2 6-6 6z" fill="#c4492d"/>',
+ ice:'<path d="M24 6l16 8v19l-16 9-16-9V14z" fill="#cfe8f5"/><path d="M8 14l16 9 16-9M24 23v19" fill="none"/><path d="M13 19l4 2" fill="none" stroke="#fff"/>',
+ blender:'<path d="M14 6h20l-3 24H17z" fill="#cfe8f5"/><path d="M15.5 18h17l-1.5 12H17z" fill="#e8c9a0"/><rect x="12" y="30" width="24" height="12" rx="3" fill="#2f7f7a"/><circle cx="24" cy="36" r="2.5" fill="#fff"/>',
+ question:'<circle cx="24" cy="24" r="18" fill="#f5e6c8"/><path d="M18 19a6 6 0 1 1 8 5.6c-1.5.6-2 1.6-2 3.4" fill="none"/><circle cx="24" cy="34" r="1.6" fill="#2a1a12"/>',
+ caramel:'<path d="M24 5c8 12 14 18 14 25a14 14 0 0 1-28 0c0-7 6-13 14-25z" fill="#d98b2b"/><path d="M17 30a7 7 0 0 0 6 7" fill="none" stroke="#fff3d0"/>',
+ vanilla:'<path d="M16 22l8 22 8-22z" fill="#e2b06a"/><path d="M18 30l10-6M20 36l7-5" fill="none" stroke-width="2"/><path d="M13 23c-3-6 2-10 6-10 0-6 9-8 11-2 6 0 7 8 4 12z" fill="#fff6dc"/>',
+ acorn:'<path d="M12 22h24c0 12-6 20-12 20S12 34 12 22z" fill="#c98a4b"/><path d="M10 22c0-8 6-12 14-12s14 4 14 12z" fill="#7a4a2c"/><path d="M24 10V5" fill="none"/>',
+ leaf:'<path d="M8 40C8 18 22 8 42 7c0 21-12 33-34 33z" fill="#7fb069"/><path d="M8 40L30 18M20 28h8M25 23v-7" fill="none"/>',
+ anise:'<path d="M24 4l4 13 13-4-9 10 9 10-13-4-4 13-4-13-13 4 9-10-9-10 13 4z" fill="#8b4a2b"/><circle cx="24" cy="23" r="4" fill="#e9c79a"/>',
+ flower:'<g fill="#f3b5c4"><circle cx="24" cy="12" r="7"/><circle cx="35" cy="20" r="7"/><circle cx="31" cy="33" r="7"/><circle cx="17" cy="33" r="7"/><circle cx="13" cy="20" r="7"/></g><circle cx="24" cy="24" r="6" fill="#e9a93a"/>',
+ carton:'<path d="M14 15l4-9h12l4 9v27H14z" fill="#fff"/><path d="M14 15h20M18 6l-4 9" fill="none"/><rect x="18" y="22" width="12" height="11" fill="#2f7f7a"/>',
+ feather:'<path d="M39 7C20 8 10 22 10 40c18 0 29-13 29-33z" fill="#fff"/><path d="M8 42L32 16M17 30h9M22 24h9" fill="none"/>',
+ wheat:'<path d="M24 44V8" fill="none"/><g fill="#e2b06a"><ellipse cx="18" cy="14" rx="4" ry="7" transform="rotate(-25 18 14)"/><ellipse cx="30" cy="14" rx="4" ry="7" transform="rotate(25 30 14)"/><ellipse cx="18" cy="25" rx="4" ry="7" transform="rotate(-25 18 25)"/><ellipse cx="30" cy="25" rx="4" ry="7" transform="rotate(25 30 25)"/><ellipse cx="24" cy="6" rx="3.5" ry="6"/></g>',
+ almond:'<path d="M24 5c10 8 13 20 9 30-3 7-15 7-18 0-4-10-1-22 9-30z" fill="#c98a4b"/><path d="M22 14q-3 8 0 16" fill="none" stroke="#8b5a2b" stroke-width="2"/>',
+ soy:'<path d="M7 36C11 19 23 9 41 7c-2 18-15 30-34 29z" fill="#9ccc65"/><g fill="#d9edb5"><circle cx="17" cy="28" r="4"/><circle cx="25" cy="21" r="4"/><circle cx="32" cy="14" r="3.5"/></g>',
+ coconut:'<path d="M7 22h34a17 17 0 0 1-34 0z" fill="#7a4a2c"/><ellipse cx="24" cy="22" rx="17" ry="5.5" fill="#fffaf0"/><path d="M14 30l3 2M30 33l3-2" fill="none" stroke="#4e2c18"/>',
+ ban:'<circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 13l22 22" fill="none" stroke="#c4492d" stroke-width="4"/>',
+ check:'<circle cx="24" cy="24" r="17" fill="#2f7f7a"/><path d="M15 24l6 6 12-13" fill="none" stroke="#fff" stroke-width="4"/>',
+ vegan:'<circle cx="24" cy="24" r="18" fill="#dff0d0"/><path d="M14 18l10 18 10-18" fill="none" stroke="#3f7a3a" stroke-width="4"/><path d="M27 14c4-6 10-6 12-4-2 6-8 8-12 4z" fill="#7fb069"/>',
+ whip:'<path d="M9 40h30c3-6-1-10-5-10 2-6-2-11-8-10 0-6-3-10-7-13 0 6-4 8-6 12-4 0-7 5-4 10-4 2-4 7 0 11z" fill="#fff"/><path d="M18 30q6 3 12 0M16 22q4 2 8 0" fill="none" stroke-width="2"/>',
+ drizzle:'<rect x="8" y="26" width="32" height="16" rx="4" fill="#f5e6c8"/><path d="M6 14q5-8 10 0t10 0t10 0t10 0M8 28q4-6 8 0t8 0t8 0t8 0" fill="none" stroke="#b7651f" stroke-width="4.5"/>',
+ cookie:'<circle cx="24" cy="24" r="17" fill="#d9a35b"/><g fill="#4a2615" stroke="none"><circle cx="17" cy="18" r="3"/><circle cx="29" cy="16" r="2.5"/><circle cx="31" cy="28" r="3"/><circle cx="20" cy="31" r="2.6"/><circle cx="25" cy="24" r="2"/></g><path d="M38 14l3-2M40 22l4 0" fill="none"/>',
+ foam:'<path d="M10 34c-6 0-6-9 0-10 0-7 9-9 12-4 3-6 13-5 13 2 6 0 7 8 1 10z" fill="#fff"/><path d="M12 38h26" fill="none"/>',
+ sparkle:'<path d="M18 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e9a93a"/><path d="M35 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#c98a4b"/>',
+ nope:'<circle cx="24" cy="24" r="17" fill="#f5e6c8"/><path d="M16 24h16" fill="none" stroke-width="4"/>',
+ alarm:'<circle cx="24" cy="26" r="15" fill="#f5e6c8"/><path d="M24 17v9l6 4" fill="none"/><path d="M8 12l6-5M40 12l-6-5M14 42l-3 3M34 42l3 3" fill="none"/>',
+ laptop:'<rect x="9" y="10" width="30" height="20" rx="2" fill="#cfe8f5"/><path d="M4 36h40l-3 5H7z" fill="#d8dde3"/><path d="M15 17h12M15 23h18" fill="none" stroke-width="2.5"/>',
+ cozy:'<path d="M9 16h25v16a8 8 0 0 1-8 8h-9a8 8 0 0 1-8-8z" fill="#f5e6c8"/><path d="M34 20h4a5 5 0 0 1 0 10h-4" fill="none"/><path d="M21.5 30c-6-4-5-9-2-9 1.5 0 2.5 1 2.5 2 0-1 1-2 2.5-2 3 0 4 5-3 9z" fill="#c4492d" stroke-width="2"/>',
+ cake:'<path d="M8 40h32V24H8z" fill="#f2d3a0"/><path d="M8 31h32" fill="none" stroke="#c4492d" stroke-width="4"/><path d="M8 24c4-6 28-6 32 0z" fill="#fff"/><path d="M24 18v-7" fill="none"/><path d="M24 11c-3-3 0-7 0-7s3 4 0 7z" fill="#e9a93a"/>',
+ wave:'<circle cx="24" cy="24" r="18" fill="#dff3f1"/><path d="M8 20q4-5 8 0t8 0t8 0t8 0M8 29q4-5 8 0t8 0t8 0t8 0" fill="none" stroke="#2f7f7a" stroke-width="4"/>',
+ croissant:'<path d="M5 33c2-13 12-21 19-21s17 8 19 21c-6-2-10-2-12 2-2-4-4-6-7-6s-5 2-7 6c-2-4-6-4-12-2z" fill="#e2a64e"/><path d="M18 15l4 13M30 15l-4 13" fill="none" stroke-width="2"/>',
+ bed:'<path d="M4 40V14M4 32h40v8" fill="none"/><rect x="8" y="24" width="10" height="8" rx="3" fill="#fff"/><path d="M18 32v-8h22a4 4 0 0 1 4 4v4z" fill="#8ec5ff"/><path d="M28 6h7l-7 7h7" fill="none" stroke-width="2.5"/>',
+ sunny:'<circle cx="24" cy="24" r="9" fill="#ffd23f"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M11 11l4 4M33 33l4 4M11 37l4-4M33 15l4-4" fill="none"/>',
+ drop:'<path d="M24 5c8 12 14 18 14 25a14 14 0 0 1-28 0c0-7 6-13 14-25z" fill="#9fd3e8"/><path d="M17 30a7 7 0 0 0 6 7" fill="none" stroke="#fff"/>',
+ swirl:'<circle cx="24" cy="24" r="17" fill="#f5e6c8"/><path d="M24 24c0-4 6-4 6 0s-4 8-9 6-7-9-1-13 14-1 14 8" fill="none" stroke="#a0673f"/>',
+ shake:'<path d="M14 20h20l-3 22H17z" fill="#c98a5c"/><path d="M11 20c0-9 26-9 26 0z" fill="#fff"/><path d="M29 3l-4 14" fill="none" stroke-width="4"/>',
+ thermo:'<rect x="19" y="5" width="10" height="28" rx="5" fill="#fff"/><circle cx="24" cy="36" r="8" fill="#c4492d"/><path d="M24 30V15" fill="none" stroke="#c4492d" stroke-width="4"/>',
+ compass:'<circle cx="24" cy="24" r="17" fill="#f5e6c8"/><path d="M31 13l-5 13-9 9 5-13z" fill="#c4492d"/><circle cx="24" cy="24" r="2" fill="#2a1a12"/>',
+ heart:'<path d="M24 40C10 30 6 22 8 15c2-7 12-8 16-1 4-7 14-6 16 1 2 7-2 15-16 25z" fill="#c4492d"/>',
+ menu:'<rect x="9" y="5" width="30" height="38" rx="3" fill="#f5e6c8"/><path d="M15 14h18M15 21h12M15 28h16M15 35h10" fill="none" stroke-width="2.5"/>',
+};
+function battery(n){
+ const cols=['','#7fb069','#e9a93a','#e07a2e','#c4492d'];
+ let s='<rect x="3" y="13" width="37" height="22" rx="4" fill="#fff"/><rect x="40" y="19" width="5" height="10" rx="1.5" fill="#2a1a12"/>';
+ for(let i=0;i<Math.min(n,4);i++) s+=`<rect x="${7.5+i*7.8}" y="17.5" width="6" height="13" rx="1" fill="${cols[n]}" stroke-width="2"/>`;
+ if(n===0) s+='<path d="M15 19h9l-9 10h9" fill="none" stroke-width="2.6"/>';
+ if(n===4) s+='<path d="M27 3l-9 19h8l-5 19 15-23h-9l5-15z" fill="#ffd23f"/>';
+ return s;
+}
+function sugar(n){
+ const cube=(x,y)=>`<path d="M${x} ${y}l9-5 9 5v10l-9 5-9-5z" fill="#fff"/><path d="M${x} ${y}l9 5 9-5M${x+9} ${y+5}v10" fill="none" stroke-width="2"/>`;
+ if(n===0) return '<ellipse cx="16" cy="31" rx="10" ry="6.5" fill="#d8dde3"/><path d="M25 27L43 12" fill="none" stroke-width="4.5"/>';
+ const pos={1:[[15,18]],2:[[5,22],[25,22]],3:[[5,27],[25,27],[15,10]],4:[[5,27],[25,27],[15,10]]}[n];
+ return pos.map(p=>cube(...p)).join('')+(n===4?'':'');
+}
+function cupSize(k){
+ const h={S:18,M:26,L:34}[k], w={S:8,M:10,L:12}[k], y=44-h;
+ return `<path d="M${24-w} ${y}h${2*w}l-3 ${h}h-${2*w-6}z" fill="#f5e6c8"/><rect x="${24-w-2}" y="${y-5}" width="${2*w+4}" height="6" rx="2" fill="#fff"/><path d="M${24-w+1} ${y+h*0.35}h${2*w-2}l-1 ${h*0.3}h-${2*w-4}z" fill="#a0673f"/>`;
+}
+function ico(name,size=44){
+ let body;
+ if(name.startsWith('x-')) body=ico_(name.slice(2))+'<path d="M7 41L41 7" fill="none" stroke="#c4492d" stroke-width="5"/>';
+ else body=ico_(name);
+ return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><g ${IS}>${body}</g></svg>`;
+}
+function ico_(n){
+ if(/^bat\d$/.test(n)) return battery(+n[3]);
+ if(/^sug\d$/.test(n)) return sugar(+n[3]);
+ if(/^cup[SML]$/.test(n)) return cupSize(n[3]);
+ if(/^beans\d$/.test(n)){ const b=(x,y)=>`<g transform="translate(${x} ${y}) rotate(30)"><ellipse rx="6" ry="9" fill="#6b3e26"/><path d="M-2 -7q5 7 0 14" fill="none" stroke="#e9c79a" stroke-width="2"/></g>`; const k=+n[5]; return k===1?b(24,24):k===2?b(16,24)+b(32,24):b(12,28)+b(24,16)+b(36,28); }
+ if(/^ice\d$/.test(n)){ const c=(x,y)=>`<path d="M${x} ${y}l8-4 8 4v9l-8 4-8-4z" fill="#cfe8f5"/><path d="M${x} ${y}l8 4 8-4M${x+8} ${y+4}v9" fill="none" stroke-width="2"/>`; const k=+n[3]; return k===1?c(16,18):k===2?c(6,22)+c(26,22):c(6,27)+c(26,27)+c(16,10); }
+ return I[n]||'';
+}
+
+/* ================= QUESTIONS ================= */
+const Q = [
+ {id:'level', title:'First things first — how well do you know café menus?', hint:'No wrong answer. This changes how much detail I give you.', type:'one', opts:[
+   {v:0, ic:'sprout', t:'Total newbie', s:'"Grande" sounds like a car to me'},
+   {v:1, ic:'mug', t:'Casual', s:'I order now and then'},
+   {v:2, ic:'badge', t:'Suki / regular', s:'The barista knows my name'},
+   {v:3, ic:'glasses', t:'Coffee nerd', s:'Ristretto? Upside down? Bring it'},
+ ]},
+ {id:'moment', title:'What\'s the moment?', hint:'What\'s this drink for?', type:'one', opts:[
+   {v:'wake', ic:'alarm', t:'Waking up', s:'Need to feel human'},
+   {v:'study', ic:'laptop', t:'Work / study fuel', s:'Long focus session'},
+   {v:'chill', ic:'cozy', t:'Chill & relax', s:'Slow sip, no rush'},
+   {v:'treat', ic:'cake', t:'Treat myself', s:'Dessert energy'},
+   {v:'refresh', ic:'wave', t:'Cool down', s:'Hot day, need refreshing'},
+   {v:'pair', ic:'croissant', t:'With food', s:'Pairing with a meal or pastry'},
+ ]},
+ {id:'cat', title:'What are you craving?', hint:'Pick the one that sounds best right now.', type:'one', opts:[
+   {v:'coffee', ic:'bean', t:'Coffee', s:'Espresso, latte, cold brew'},
+   {v:'tea', ic:'teabag', t:'Tea', s:'Matcha, chai, black or herbal'},
+   {v:'choco', ic:'choco', t:'Chocolate & crème', s:'Sweet, no coffee needed'},
+   {v:'milk', ic:'bottle', t:'Milky & cozy', s:'Soft, warm-hug drinks'},
+   {v:'fruity', ic:'strawberry', t:'Fruity & refreshing', s:'Light, juicy, cold'},
+   {v:'any', ic:'dice', t:'Surprise me', s:'Match me from my other answers'},
+ ]},
+ {id:'temp', title:'Hot, iced, or blended?', hint:'Blended = icy and creamy like a shake (Frappuccino).', type:'one', opts:[
+   {v:'hot', ic:'flame', t:'Hot', s:'Warm & comforting'},
+   {v:'iced', ic:'ice', t:'Iced', s:'Cold with ice'},
+   {v:'blended', ic:'blender', t:'Blended', s:'Icy & creamy, like a shake'},
+   {v:'any', ic:'question', t:'Any is fine', s:'You decide'},
+ ]},
+ {id:'caf', title:'How much caffeine kick?', hint:'Stronger = more espresso shots.', type:'one', opts:[
+   {v:0, ic:'bat0', t:'None please', s:'Decaf / caffeine-free'},
+   {v:1, ic:'bat1', t:'Light', s:'A little boost'},
+   {v:2, ic:'bat2', t:'Medium', s:'The normal amount'},
+   {v:3, ic:'bat3', t:'Strong', s:'Wake me up'},
+   {v:4, ic:'bat4', t:'Puyat mode', s:'Maximum. I have deadlines.'},
+ ]},
+ {id:'sleep', title:'Planning to sleep in the next 6 hours?', hint:'Caffeine can stay in your system for hours.', type:'one', when:()=>A.caf>0, opts:[
+   {v:'yes', ic:'bed', t:'Yes, soon-ish', s:'Don\'t ruin my sleep'},
+   {v:'no', ic:'sunny', t:'Nope', s:'Long day (or night) ahead'},
+ ]},
+ {id:'ctaste', title:'How much should it taste like coffee?', hint:'Bold, balanced, or barely-there.', type:'one', when:()=>A.cat==='coffee'||A.cat==='any', opts:[
+   {v:3, ic:'beans3', t:'Bold & strong', s:'Real coffee flavor, a bit bitter'},
+   {v:2, ic:'beans2', t:'Smooth & balanced', s:'Coffee and milk in harmony'},
+   {v:1, ic:'beans1', t:'Barely there', s:'Coffee, but make it dessert'},
+   {v:'skip', ic:'question', t:'Not sure', s:'Skip this one'},
+ ]},
+ {id:'sweet', title:'How sweet do you like it?', hint:'I\'ll adjust the syrup "pumps" for you.', type:'one', opts:[
+   {v:0, ic:'sug0', t:'Not sweet', s:'Little to no sugar'},
+   {v:1, ic:'sug1', t:'A little sweet', s:'Half the usual'},
+   {v:2, ic:'sug2', t:'Just right', s:'The standard recipe'},
+   {v:3, ic:'sug3', t:'Dessert in a cup', s:'Sweet tooth activated'},
+ ]},
+ {id:'flav', title:'Which flavors do you love?', hint:'Pick up to 3.', type:'multi', max:3, opts:[
+   {v:'chocolate', ic:'choco', t:'Chocolate'},
+   {v:'caramel', ic:'caramel', t:'Caramel'},
+   {v:'vanilla', ic:'vanilla', t:'Vanilla'},
+   {v:'nutty', ic:'acorn', t:'Nutty', s:'Hazelnut-style'},
+   {v:'fruity', ic:'strawberry', t:'Fruity'},
+   {v:'matcha', ic:'leaf', t:'Matcha'},
+   {v:'spiced', ic:'anise', t:'Spiced', s:'Cinnamon, chai'},
+   {v:'floral', ic:'flower', t:'Light & floral'},
+   {v:'plain', ic:'bean', t:'Just the drink', s:'No extra flavors'},
+ ]},
+ {id:'texture', title:'How should it feel when you sip?', hint:'Think body and thickness.', type:'one', opts:[
+   {v:'light', ic:'drop', t:'Light & clean', s:'Easy, not heavy'},
+   {v:'creamy', ic:'swirl', t:'Creamy & smooth', s:'Milky and soft'},
+   {v:'thick', ic:'shake', t:'Thick & rich', s:'Shake or dessert-level'},
+   {v:'skip', ic:'question', t:'Not sure', s:'Skip this one'},
+ ]},
+ {id:'milk', title:'Milk preference?', hint:'If you have allergies, the next question double-checks this.', type:'one', opts:[
+   {v:'regular', ic:'carton', t:'Regular milk', s:'Full / 2% dairy'},
+   {v:'nonfat', ic:'feather', t:'Nonfat / light', s:'Skim milk'},
+   {v:'oat', ic:'wheat', t:'Oat milk', s:'Creamy, plant-based'},
+   {v:'almond', ic:'almond', t:'Almond milk', s:'Light & nutty'},
+   {v:'soy', ic:'soy', t:'Soy milk', s:'Slightly sweet'},
+   {v:'coconut', ic:'coconut', t:'Coconut milk', s:'Tropical-ish'},
+   {v:'none', ic:'ban', t:'No milk', s:'Keep it black / clear'},
+   {v:'any', ic:'question', t:'Whatever works', s:'Use the default'},
+ ]},
+ {id:'avoid', title:'Anything you need to avoid?', hint:'Allergies, diet, restrictions — pick all that apply.', type:'multi', max:9, none:'none', opts:[
+   {v:'dairy', ic:'x-carton', t:'Dairy / lactose'},
+   {v:'nuts', ic:'x-acorn', t:'Nuts', s:'Tree nuts & peanuts'},
+   {v:'soy', ic:'x-soy', t:'Soy'},
+   {v:'gluten', ic:'x-wheat', t:'Gluten'},
+   {v:'coconut', ic:'x-coconut', t:'Coconut'},
+   {v:'vegan', ic:'vegan', t:'Vegan', s:'No animal products'},
+   {v:'lowsugar', ic:'x-sug1', t:'Less sugar', s:'Diabetic-friendly / diet'},
+   {v:'none', ic:'check', t:'Nothing, all good'},
+ ]},
+ {id:'extras', title:'Any fun extras on top?', hint:'Pick up to 2, or keep it simple.', type:'multi', max:2, none:'none', opts:[
+   {v:'whip', ic:'whip', t:'Whipped cream'},
+   {v:'drizzle', ic:'drizzle', t:'Drizzle', s:'Caramel or chocolate lines'},
+   {v:'crunch', ic:'cookie', t:'Crunchy bits', s:'Like java chips'},
+   {v:'foam', ic:'foam', t:'Cold foam / extra foam', s:'Fluffy creamy top'},
+   {v:'sprinkle', ic:'sparkle', t:'A sprinkle', s:'Cinnamon or cocoa powder'},
+   {v:'none', ic:'nope', t:'Keep it simple', s:'No extras'},
+ ]},
+ {id:'ice', title:'Ice level?', hint:'Less ice = more drink.', type:'one', when:()=>A.temp==='iced', opts:[
+   {v:'light', ic:'ice1', t:'Light ice', s:'More drink, less ice'},
+   {v:'normal', ic:'ice2', t:'Normal', s:'The standard'},
+   {v:'extra', ic:'ice3', t:'Extra ice', s:'Extra cold'},
+ ]},
+ {id:'heat', title:'How hot?', hint:'Slow sipper or drink-it-now?', type:'one', when:()=>A.temp==='hot', opts:[
+   {v:'kids', ic:'thermo', t:'Drink it right away', s:'Warm, "kid\'s temp"'},
+   {v:'normal', ic:'mug', t:'Regular hot', s:'The standard'},
+   {v:'extra', ic:'flame', t:'Extra hot', s:'For slow sippers'},
+ ]},
+ {id:'adv', title:'Something familiar or something new?', hint:'Stick with a classic, or try something different?', type:'one', opts:[
+   {v:'classic', ic:'heart', t:'A classic', s:'Tried and true'},
+   {v:'new', ic:'compass', t:'Something different', s:'Show me what I\'m missing'},
+   {v:'either', ic:'dice', t:'Either is fine', s:'Just make it good'},
+ ]},
+ {id:'size', title:'Last one! How big?', hint:'Starbucks names under each.', type:'one', opts:[
+   {v:'Tall', ic:'cupS', t:'Small', s:'Tall · 12 oz / 354 ml'},
+   {v:'Grande', ic:'cupM', t:'Medium', s:'Grande · 16 oz / 473 ml'},
+   {v:'Venti', ic:'cupL', t:'Large', s:'Venti · 20–24 oz'},
+ ]},
+];
+
+/* ---------------- DRINK CATALOG ----------------
+ cats: which craving it fits; temps: name per temperature; caf: caffeine 0-3; esp: espresso-based (shots adjustable)
+ flav: flavor tags; sweet: default sweetness; milky; milk: default milk; syrup: main flavoring;
+ core: ingredients that can't be removed (for allergy checks); color: liquid color for the cup art */
+const D = [
+ {id:'americano', cats:['coffee'], temps:{hot:'Caffè Americano', iced:'Iced Caffè Americano'}, caf:3, esp:'amer', flav:['plain'], sweet:0, milky:false, syrup:null, color:'#4a2a17', desc:'espresso shots topped with water — bold, clean, zero fuss', any:'Americano'},
+ {id:'latte', cats:['coffee','milk'], temps:{hot:'Caffè Latte', iced:'Iced Caffè Latte'}, caf:2, esp:'std', flav:['plain'], sweet:0, milky:true, syrup:null, color:'#c58f5e', desc:'espresso with lots of steamed milk — smooth and mellow', any:'Latte'},
+ {id:'cappuccino', cats:['coffee','milk'], temps:{hot:'Cappuccino'}, caf:2, esp:'std', flav:['plain'], sweet:0, milky:true, syrup:null, color:'#b98053', desc:'espresso with milk and a thick, airy foam cap', any:'Cappuccino'},
+ {id:'flatwhite', cats:['coffee'], temps:{hot:'Flat White', iced:'Iced Flat White'}, caf:3, esp:'flat', flav:['plain'], sweet:0, milky:true, syrup:null, color:'#a8703f', desc:'extra-concentrated ristretto shots with velvety whole milk', any:'Flat White'},
+ {id:'vanillalatte', cats:['coffee','milk'], temps:{hot:'Vanilla Latte', iced:'Iced Vanilla Latte'}, caf:2, esp:'std', flav:['vanilla'], sweet:2, milky:true, syrup:'vanilla', color:'#d3a271', desc:'a latte with vanilla syrup — the classic crowd-pleaser', any:'Vanilla Latte'},
+ {id:'caramelmac', cats:['coffee'], temps:{hot:'Caramel Macchiato', iced:'Iced Caramel Macchiato'}, caf:2, esp:'std', flav:['caramel','vanilla'], sweet:2, milky:true, syrup:'vanilla', top:'caramel drizzle', color:'#c9915a', desc:'vanilla milk "marked" with espresso and a caramel crosshatch on top', any:'Caramel Macchiato'},
+ {id:'mocha', cats:['coffee','choco'], temps:{hot:'Caffè Mocha', iced:'Iced Caffè Mocha'}, caf:2, esp:'std', flav:['chocolate'], sweet:2, milky:true, syrup:'mocha', whipDefault:true, color:'#7a4a2c', desc:'espresso + chocolate sauce + milk — coffee meets hot choco', any:'Mocha'},
+ {id:'whitemocha', cats:['coffee','choco'], temps:{hot:'White Chocolate Mocha', iced:'Iced White Chocolate Mocha'}, caf:2, esp:'std', flav:['chocolate','vanilla'], sweet:3, milky:true, syrup:'white mocha', whipDefault:true, core:['dairy'], color:'#e3c39b', desc:'espresso with creamy white-chocolate sauce — sweet and rich', any:'White Mocha'},
+ {id:'hazelnut', cats:['coffee'], temps:{hot:'Hazelnut Latte', iced:'Iced Hazelnut Latte'}, caf:2, esp:'std', flav:['nutty'], sweet:2, milky:true, syrup:'hazelnut', core:['nuts?'], color:'#b5804f', desc:'a latte with toasty hazelnut syrup', any:'Hazelnut Latte'},
+ {id:'shaken', cats:['coffee'], temps:{iced:'Iced Brown Sugar Oatmilk Shaken Espresso'}, caf:3, esp:'shaken', flav:['spiced','caramel'], sweet:2, milky:true, milk:'oat', syrup:'brown sugar', top:'cinnamon powder (shaken in)', color:'#a76d3c', desc:'blonde espresso shaken with brown sugar & cinnamon, topped with oat milk', any:'Iced Brown Sugar Oat Shaken Espresso'},
+ {id:'coldbrew', cats:['coffee'], temps:{iced:'Cold Brew'}, caf:3, esp:null, flav:['plain'], sweet:0, milky:false, syrup:null, color:'#3f2414', desc:'coffee steeped cold for hours — smooth, less bitter, strong', any:'Cold Brew'},
+ {id:'vscb', cats:['coffee'], temps:{iced:'Vanilla Sweet Cream Cold Brew'}, caf:3, esp:null, flav:['vanilla'], sweet:2, milky:true, milk:'sweet cream', syrup:'vanilla', core:['dairy'], color:'#6b4126', desc:'cold brew with vanilla and a float of sweet cream', any:'Cold Brew with vanilla & cream'},
+ {id:'javachip', cats:['coffee','choco'], temps:{blended:'Java Chip Frappuccino'}, caf:1, esp:'frap', flav:['chocolate'], sweet:3, milky:true, syrup:'mocha', whipDefault:true, crunch:true, core:['dairy','soy','gluten?'], color:'#6e4128', desc:'blended coffee, mocha sauce & chocolate chips — a coffee milkshake', any:'Mocha chip frappé'},
+ {id:'caramelfrap', cats:['coffee'], temps:{blended:'Caramel Frappuccino'}, caf:1, esp:'frap', flav:['caramel'], sweet:3, milky:true, syrup:'caramel', whipDefault:true, top:'caramel drizzle', color:'#c99363', desc:'blended coffee with caramel syrup, whip & caramel drizzle', any:'Caramel frappé'},
+ {id:'coffeefrap', cats:['coffee'], temps:{blended:'Coffee Frappuccino'}, caf:1, esp:'frap', flav:['plain'], sweet:2, milky:true, syrup:null, color:'#b07b4e', desc:'simple blended iced coffee — the no-frills frappé', any:'Coffee frappé'},
+ {id:'matcha', cats:['tea','milk'], temps:{hot:'Matcha Latte', iced:'Iced Matcha Latte', blended:'Matcha Crème Frappuccino'}, caf:1, esp:null, flav:['matcha'], sweet:2, milky:true, syrup:'classic', color:'#8fc46a', desc:'green-tea matcha powder with milk — earthy, creamy, gentle energy', any:'Matcha Latte'},
+ {id:'chai', cats:['tea','milk'], temps:{hot:'Chai Tea Latte', iced:'Iced Chai Tea Latte', blended:'Chai Crème Frappuccino'}, caf:1, esp:null, flav:['spiced'], sweet:2, milky:true, syrup:'chai', color:'#c79866', desc:'black tea with cinnamon, clove & ginger spices plus milk', any:'Chai Latte'},
+ {id:'londonfog', cats:['tea','milk'], temps:{hot:'London Fog Tea Latte (Earl Grey)'}, caf:1, esp:null, flav:['floral','vanilla'], sweet:1, milky:true, syrup:'vanilla', color:'#c8b6a6', desc:'Earl Grey tea with vanilla and steamed milk — soft and fragrant', any:'Earl Grey latte (London Fog)'},
+ {id:'blacktea', cats:['tea'], temps:{hot:'Brewed Black Tea', iced:'Iced Black Tea'}, caf:1, esp:null, flav:['plain'], sweet:0, milky:false, syrup:'classic', teaPumps:true, color:'#8a4b1f', desc:'plain black tea — simple and refreshing', any:'Black tea'},
+ {id:'greentea', cats:['tea'], temps:{hot:'Brewed Green Tea', iced:'Iced Green Tea'}, caf:1, esp:null, flav:['floral','plain'], sweet:0, milky:false, syrup:'classic', teaPumps:true, color:'#b6c95a', desc:'light green tea — clean and grassy', any:'Green tea'},
+ {id:'passion', cats:['tea','fruity'], temps:{hot:'Passion Tango Herbal Tea', iced:'Iced Passion Tango Tea'}, caf:0, esp:null, flav:['fruity','floral'], sweet:0, milky:false, syrup:'classic', teaPumps:true, color:'#e0446a', desc:'caffeine-free hibiscus, apple & lemongrass herbal tea', any:'Hibiscus herbal tea'},
+ {id:'honeycitrus', cats:['tea','fruity'], temps:{hot:'Honey Citrus Mint Tea'}, caf:1, esp:null, flav:['fruity','floral'], sweet:2, milky:false, syrup:'honey', color:'#e7b84a', desc:'green & mint tea with steamed lemonade and honey — soothing', any:'Honey lemon mint tea'},
+ {id:'chamomile', cats:['tea','milk'], temps:{hot:'Mint Majesty / Chamomile Herbal Tea'}, caf:0, esp:null, flav:['floral','plain'], sweet:0, milky:false, syrup:null, color:'#e8cf7a', desc:'caffeine-free herbal tea — calm, light, bedtime-friendly', any:'Herbal tea (chamomile or mint)'},
+ {id:'hotchoc', cats:['choco','milk'], temps:{hot:'Hot Chocolate', iced:'Iced Chocolate Milk'}, caf:0, esp:null, flav:['chocolate'], sweet:2, milky:true, syrup:'mocha', whipDefault:true, color:'#6a3b22', desc:'rich chocolate sauce with steamed milk', any:'Hot chocolate'},
+ {id:'whitehotchoc', cats:['choco','milk'], temps:{hot:'White Hot Chocolate'}, caf:0, esp:null, flav:['chocolate','vanilla'], sweet:3, milky:true, syrup:'white mocha', whipDefault:true, core:['dairy'], color:'#efd9b8', desc:'creamy white chocolate with steamed milk', any:'White hot chocolate'},
+ {id:'dccfrap', cats:['choco'], temps:{blended:'Double Chocolaty Chip Crème Frappuccino'}, caf:0, esp:null, flav:['chocolate'], sweet:3, milky:true, syrup:'mocha', whipDefault:true, crunch:true, core:['dairy','soy','gluten?'], color:'#5e3520', desc:'coffee-free chocolate shake with chocolate chips blended in', any:'Chocolate chip shake'},
+ {id:'vbfrap', cats:['choco','milk'], temps:{blended:'Vanilla Bean Crème Frappuccino'}, caf:0, esp:null, flav:['vanilla'], sweet:3, milky:true, syrup:'vanilla bean', whipDefault:true, color:'#f3e3c6', desc:'coffee-free vanilla milkshake vibes', any:'Vanilla milkshake'},
+ {id:'strawfrap', cats:['fruity','milk','choco'], temps:{blended:'Strawberry Crème Frappuccino'}, caf:0, esp:null, flav:['fruity','vanilla'], sweet:3, milky:true, syrup:'strawberry purée', whipDefault:true, color:'#f6a3b5', desc:'coffee-free strawberries & cream, blended', any:'Strawberry milkshake'},
+ {id:'pinkdrink', cats:['fruity','milk'], temps:{iced:'Pink Drink'}, caf:1, esp:null, flav:['fruity','floral'], sweet:2, milky:true, milk:'coconut', syrup:'strawberry açaí base', color:'#f7a8c4', desc:'strawberry-açaí refresher shaken with coconut milk — creamy & fruity', any:'Strawberry coconut drink'},
+ {id:'strawacai', cats:['fruity'], temps:{iced:'Strawberry Açaí Refresher'}, caf:1, esp:null, flav:['fruity'], sweet:2, milky:false, syrup:'strawberry açaí base', color:'#e8456b', desc:'juicy strawberry & açaí with real fruit pieces', any:'Strawberry fruit cooler'},
+ {id:'mangodragon', cats:['fruity'], temps:{iced:'Mango Dragonfruit Lemonade Refresher'}, caf:1, esp:null, flav:['fruity'], sweet:2, milky:false, syrup:'mango dragonfruit base', color:'#e0307f', desc:'tropical mango & dragonfruit with lemonade — bright and tangy', any:'Mango dragonfruit lemonade'},
+ {id:'steamer', cats:['milk'], temps:{hot:'Vanilla Crème (steamed milk)', iced:'Iced Vanilla Milk'}, caf:0, esp:null, flav:['vanilla','plain'], sweet:2, milky:true, syrup:'vanilla', whipDefault:true, color:'#f8ecd8', desc:'steamed milk with vanilla — a warm, caffeine-free hug', any:'Vanilla steamed milk'},
+ {id:'cinnasteamer', cats:['milk'], temps:{hot:'Cinnamon Dolce Crème'}, caf:0, esp:null, flav:['spiced','vanilla'], sweet:2, milky:true, syrup:'cinnamon dolce', whipDefault:true, color:'#efd8b8', desc:'steamed milk with cinnamon-brown-sugar syrup', any:'Cinnamon steamed milk'},
+ {id:'cinnalatte', cats:['coffee'], temps:{hot:'Cinnamon Dolce Latte', iced:'Iced Cinnamon Dolce Latte'}, caf:2, esp:'std', flav:['spiced'], sweet:2, milky:true, syrup:'cinnamon dolce', whipDefault:true, color:'#c48e5d', desc:'latte with cinnamon dolce syrup — like a cinnamon roll in a cup', any:'Cinnamon Latte'},
+ {id:'caramelapple', cats:['fruity','milk'], temps:{hot:'Caramel Apple Spice'}, caf:0, esp:null, flav:['fruity','caramel','spiced'], sweet:3, milky:false, syrup:'cinnamon dolce', whipDefault:true, top:'caramel drizzle', color:'#d9863f', desc:'steamed apple juice with cinnamon & caramel — caffeine-free comfort', any:'Hot apple cider'},
+];
+
+
+/* ---------------- MATCHING ENGINE ---------------- */
+const avoid = ()=> new Set((A.avoid||[]).filter(x=>x!=='none'));
+function noDairy(){ const s=avoid(); return s.has('dairy')||s.has('vegan'); }
+
+function blocked(d){
+  const s=avoid(); const core=d.core||[];
+  if(noDairy() && core.includes('dairy')) return true;
+  if(s.has('soy') && core.includes('soy')) return true;
+  if(s.has('gluten') && core.includes('gluten?')) return true;
+  if(s.has('nuts') && core.includes('nuts?')) return true;
+  if(s.has('coconut') && d.milk==='coconut' && d.id==='pinkdrink') return false; // milk can be swapped
+  return false;
+}
+function pickTemp(d){
+  const t=A.temp;
+  if(t!=='any') return d.temps[t] ? t : null;
+  return ['iced','hot','blended'].find(x=>d.temps[x]);
+}
+function score(d){
+  if(blocked(d)) return -999;
+  const temp=pickTemp(d); if(!temp) return -999;
+  let s=0;
+  if(A.cat==='any') s+=10; else if(d.cats.includes(A.cat)) s+= d.cats[0]===A.cat?34:24; else s-=30;
+  // caffeine
+  const want=Math.min(A.caf,3);
+  if(want===0){ if(d.caf===0) s+=14; else if(d.esp && d.esp!=='frap') s-=4; else if(d.esp==='frap') s-=8; else s-=45; }
+  else { const dc = d.esp && d.esp!=='frap' ? want : d.caf; s -= Math.abs(dc-want)*7; if(A.caf>=3 && !d.esp && d.id!=='coldbrew' && d.id!=='vscb') s-=14; if(A.caf>=3 && d.esp==='frap') s-=6; }
+  // flavors
+  const fl=A.flav||[];
+  fl.forEach(f=>{ if(d.flav.includes(f)) s+=16; });
+  if(fl.includes('plain') && d.syrup && d.sweet>=2) s-=8;
+  if(!fl.includes('plain') && d.flav.length===1 && d.flav[0]==='plain') s-=3;
+  // sweetness
+  s -= Math.abs(A.sweet - d.sweet)*4;
+  if(avoid().has('lowsugar') && d.sweet>=3) s-=10;
+  // milk
+  if(A.milk==='none'){ s += d.milky ? -26 : 8; }
+  else if(A.milk!=='any' && d.milky) s+=4;
+  // extras
+  const ex=A.extras||[];
+  if(ex.includes('crunch') && d.crunch) s+=14;
+  if(ex.includes('crunch') && temp==='blended') s+=6;
+  if(ex.includes('whip') && d.whipDefault) s+=5;
+  if(ex.includes('foam') && (d.id==='cappuccino'||temp==='iced')) s+=4;
+  if(A.temp==='any' && A.cat==='any') s+=Math.random()*6;
+  // --- detailed questions
+  const taste={americano:3,flatwhite:3,coldbrew:3,shaken:2.5,vscb:2,latte:2,cappuccino:2.2,hazelnut:1.6,vanillalatte:1.6,cinnalatte:1.6,caramelmac:1.4,mocha:1.2,whitemocha:1,coffeefrap:1.2,caramelfrap:.8,javachip:.8};
+  if(typeof A.ctaste==='number' && taste[d.id]!==undefined) s -= Math.abs(taste[d.id]-A.ctaste)*7;
+  if(A.texture && A.texture!=='skip'){
+    const body = temp==='blended'?3 : ['whitemocha','hotchoc','whitehotchoc','mocha','vscb'].includes(d.id)?2.6 : d.milky?2 : 1;
+    const want={light:1,creamy:2,thick:3}[A.texture]; s -= Math.abs(body-want)*6;
+  }
+  const m=A.moment;
+  if(m==='wake' && (d.esp||d.caf>=2)) s+=6;
+  if(m==='study'){ if(d.esp&&d.esp!=='frap'||d.id==='coldbrew'||d.id==='vscb') s+=7; if(d.caf===0) s-=6; }
+  if(m==='chill'){ if(d.caf<=1) s+=5; if(temp==='hot'&&(d.cats.includes('tea')||d.cats.includes('milk'))) s+=4; }
+  if(m==='treat'){ if(d.sweet>=3||temp==='blended'||d.whipDefault) s+=8; }
+  if(m==='refresh'){ if(temp!=='hot') s+=4; if(d.cats.includes('fruity')||(!d.milky&&temp==='iced')) s+=7; if(temp==='hot') s-=8; }
+  if(m==='pair'){ if(temp!=='blended'&&d.sweet<=2) s+=5; }
+  const classic=['americano','latte','cappuccino','caramelmac','mocha','hotchoc','vanillalatte','coffeefrap','caramelfrap','javachip','blacktea','coldbrew'];
+  const fresh=['shaken','pinkdrink','londonfog','matcha','mangodragon','caramelapple','chai','flatwhite','vscb','honeycitrus','strawacai','cinnasteamer','passion','cinnalatte','whitemocha'];
+  if(A.adv==='classic' && classic.includes(d.id)) s+=7;
+  if(A.adv==='new' && fresh.includes(d.id)) s+=7;
+  if(A.sleep==='yes' && d.caf>=2 && !(d.esp&&d.esp!=='frap')) s-=6;
+  return s + Math.random()*1.5;
+}
+
+const sizeOz={Tall:'12 oz',Grande:'16 oz',Venti:'20–24 oz'};
+const ord=n=>['no','1','2','3','4','5','6'][n]||n;
+
+function chooseMilk(d){
+  const s=avoid(); const notes=[]; let pref=A.milk;
+  const bad = m => (m==='regular'||m==='nonfat'||m==='sweet cream') ? noDairy() : m==='almond' ? s.has('nuts') : m==='soy' ? s.has('soy') : m==='coconut' ? s.has('coconut') : false;
+  let m = (pref==='any'||pref==='none') ? (d.milk||'regular') : pref;
+  if(d.id==='vscb' && pref!=='any' && pref!=='none') m=pref; // swap sweet cream
+  if(bad(m)){
+    const order=['oat','soy','almond','coconut'].filter(x=>!bad(x));
+    const was=m; m=order[0]||'oat';
+    notes.push(`Swapped ${milkName(was)} → ${milkName(m)} because of your restrictions.`);
+  }
+  if(m==='oat' && s.has('gluten')) notes.push('Oat milk may not be certified gluten-free — ask the barista which brand they use.');
+  if(pref==='none' && d.milky) notes.push('This drink normally has milk — you can ask for "light milk" to keep it lighter.');
+  return {m,notes};
+}
+function milkName(m){ return ({regular:'regular milk (2%)',nonfat:'nonfat milk',oat:'oat milk',almond:'almond milk',soy:'soy milk',coconut:'coconut milk','sweet cream':'vanilla sweet cream'})[m]||m; }
+
+function build(d){
+  const temp=pickTemp(d)||Object.keys(d.temps)[0], size=A.size||'Grande', s=avoid(), lvl=A.level, ex=(A.extras||[]).filter(x=>x!=='none'), fl=A.flav||[];
+  const name=d.temps[temp];
+  const parts=[], recipe=[], notes=[], why=[], pro=[];
+  let shotsTxt=null;
+
+  // --- espresso
+  if(d.esp){
+    if(d.esp==='frap'){
+      if(A.caf===0){ notes.push('Coffee Frappuccinos always contain coffee — for zero caffeine, pick a "Crème" Frappuccino instead (see alternatives).'); }
+      if(A.caf>=3){ const add=A.caf===4?2:1; parts.push(`add ${add} espresso shot${add>1?'s':''}`); shotsTxt=`coffee base + ${add} extra shot${add>1?'s':''}`; why.push('Extra espresso so a frappé still gives you a real kick.'); }
+      else shotsTxt='coffee base (blended in)';
+    } else {
+      const base = d.esp==='amer' ? {Tall:2,Grande:3,Venti:4}[size]
+        : d.esp==='shaken' ? {Tall:2,Grande:3,Venti:4}[size]
+        : d.esp==='flat' ? {Tall:2,Grande:3,Venti:3}[size]
+        : size==='Tall'?1 : size==='Grande'?2 : (temp==='iced'?3:2);
+      let n=base, kind='';
+      if(A.caf===0){ kind='decaf'; parts.push('decaf'); }
+      else if(A.caf===1){ if(base>1){ n=base-1; } else { kind='half-caf'; parts.push('half-caf'); } }
+      else if(A.caf===3){ n=base+1; }
+      else if(A.caf===4){ n=base+2; if(d.esp!=='shaken'){ kind='blonde'; parts.push('blonde espresso'); } }
+      if(n!==base) parts.push(`${ord(n)} shots`);
+      shotsTxt = `${n} shot${n>1?'s':''}${kind?` (${kind})`:''}${n!==base?` — normally ${base}`:''}`;
+      if(A.caf===4) why.push('Puyat mode: extra shots' + (kind==='blonde'?' and blonde espresso (which carries a bit more caffeine).':'.'));
+    }
+  } else if(d.id==='coldbrew'||d.id==='vscb'){
+    shotsTxt='cold brew coffee';
+    if(A.caf===4){ parts.push('add 1 shot espresso'); shotsTxt+=' + 1 espresso shot'; }
+    if(A.caf<=1 && (!A.ice||A.ice==='normal')){ parts.push('extra ice'); notes.push('Cold brew is naturally strong — extra ice waters it down a bit.'); }
+  } else if(d.caf>0 && A.caf===0){
+    notes.push('Heads up: this one has a little caffeine (from tea / green coffee extract).');
+  }
+
+  // --- milk
+  let milkTxt=null;
+  if(d.milky){
+    const {m,notes:mn}=chooseMilk(d); notes.push(...mn);
+    const def=d.milk||'regular';
+    if(m!==def){ parts.push(m==='regular'?'whole milk':milkName(m)); }
+    milkTxt=milkName(m)+(m===def?' (default)':'');
+    if(m==='oat'||m==='almond'||m==='soy'||m==='coconut') why.push(`Made with ${milkName(m)} for you.`);
+  }
+
+  // --- sweetness / syrup
+  const pumps={Tall:3,Grande:4,Venti:temp==='iced'?6:5}[size];
+  let sweetTxt='';
+  const lowS=s.has('lowsugar');
+  let lvlS=A.sweet; if(lowS) lvlS=Math.min(lvlS,1);
+  if(d.syrup){
+    let n=pumps;
+    if(d.teaPumps){ n = lvlS===0?0: lvlS===1?Math.ceil(pumps/2): lvlS===2?pumps: pumps+1;
+      if(n===0){ parts.push('unsweetened'); sweetTxt='unsweetened'; }
+      else { if(n!==pumps) parts.push(`${n} pumps classic syrup`); else parts.push('sweetened'); sweetTxt=`${n} pumps classic syrup`; }
+    } else if(/base|purée/.test(d.syrup)){
+      sweetTxt=d.syrup;
+      if(lvlS<=1){ if(/base/.test(d.syrup)){ parts.push('light base, extra water'); } else { parts.push('half the syrup'); } sweetTxt+=' (lighter)'; }
+    } else {
+      if(lvlS===0) n=1; else if(lvlS===1) n=Math.max(1,Math.round(pumps/2)); else if(lvlS===3) n=pumps+1;
+      let syr=d.syrup;
+      if(lowS && syr==='vanilla'){ syr='sugar-free vanilla'; n=pumps; }
+      if(n!==pumps || syr!==d.syrup) parts.push(`${n} pump${n>1?'s':''} ${syr}`);
+      sweetTxt=`${n} pump${n>1?'s':''} ${syr}${n===pumps&&syr===d.syrup?' (standard)':''}`;
+    }
+  } else {
+    if(lvlS>=2 && !fl.includes('plain')){
+      const add = fl.includes('caramel')?'caramel':fl.includes('vanilla')?'vanilla':fl.includes('spiced')?'cinnamon dolce':(fl.includes('nutty')&&!s.has('nuts'))?'hazelnut':fl.includes('chocolate')?'mocha':'classic';
+      const n=lvlS===3?Math.round(pumps*0.75):Math.round(pumps/2);
+      const syr = lowS && add==='vanilla' ? 'sugar-free vanilla' : add;
+      parts.push(`${n} pumps ${syr}`); sweetTxt=`${n} pumps ${syr} (added)`;
+    } else if(lvlS===1 && !fl.includes('plain')){
+      const syr = lowS?'sugar-free vanilla':'classic';
+      parts.push(`1 pump ${syr}`); sweetTxt=`1 pump ${syr}`;
+    } else sweetTxt='no syrup';
+  }
+  // extra flavor add-on (if user wants a flavor the drink doesn't have)
+  if(d.syrup && !d.teaPumps && !/base|purée/.test(d.syrup) && lvlS>=1){
+    const map={caramel:'caramel',vanilla:'vanilla',nutty:'hazelnut',spiced:'cinnamon dolce',chocolate:'mocha'};
+    const want=fl.find(f=>map[f] && !d.flav.includes(f) && !(f==='nutty'&&s.has('nuts')) && !(f==='chocolate'&&d.cats.includes('fruity')) && !(f==='nutty'&&d.cats.includes('fruity')));
+    if(want && lvl>=1){ parts.push(`+1 pump ${map[want]}`); sweetTxt+=` + 1 pump ${map[want]}`; why.push(`Added a touch of ${map[want]} since you love ${want} flavors.`); }
+  }
+  if(lowS) notes.push('For less sugar: skip drizzles & whip, and ask for sugar-free syrup where available. Sauces like mocha & white mocha still contain sugar.');
+
+  // --- toppings
+  const tf={whip:false,drizzle:false,crunch:false,foam:false,drizzleColor:'#c27a2c'};
+  const tops=[];
+  // default toppings of the drink
+  let wantWhip = ex.includes('whip') || (d.whipDefault && !ex.length && A.sweet>=2);
+  if(d.whipDefault && !ex.includes('whip') && (ex.length || A.sweet<2)){ parts.push('no whip'); }
+  if(wantWhip){
+    if(noDairy()){ notes.push('Skipped whipped cream — it\'s made with dairy cream.'); if(d.whipDefault) parts.push('no whip'); }
+    else if(lowS){ notes.push('Skipped whipped cream to keep sugar down.'); if(d.whipDefault) parts.push('no whip'); }
+    else { tops.push('whipped cream'); tf.whip=true; if(!d.whipDefault) parts.push('add whipped cream'); }
+  }
+  if(d.top){ if(d.top.includes('caramel') && (noDairy()||lowS)){ parts.push('no caramel drizzle'); notes.push('Removed caramel drizzle — it contains dairy/sugar.'); } else { tops.push(d.top); if(d.top.includes('caramel')){tf.drizzle=true;} } }
+  if(ex.includes('drizzle') && !(d.top||'').includes('drizzle')){
+    if(noDairy()) notes.push('Skipped drizzle — caramel drizzle contains dairy. Ask if they have a dairy-free option.');
+    else if(lowS) notes.push('Skipped drizzle to keep sugar down.');
+    else { const choc = (fl.includes('chocolate')||d.flav.includes('chocolate')) && !fl.includes('caramel'); const nm=choc?'mocha drizzle':'caramel drizzle'; parts.push(nm); tops.push(nm); tf.drizzle=true; tf.drizzleColor=choc?'#4a2414':'#c27a2c'; }
+  } else if(ex.includes('drizzle') && (d.top||'').includes('drizzle') && !noDairy() && !lowS){ parts.push('extra caramel drizzle'); }
+  if(ex.includes('crunch') || d.crunch){
+    const crunchBad = noDairy() || s.has('soy') || s.has('gluten');
+    if(d.crunch){ tf.crunch=true; tops.push('java chips (blended in)'); if(ex.includes('crunch')){ parts.push('extra java chips'); } }
+    else if(ex.includes('crunch')){
+      if(crunchBad) notes.push('Skipped java chips — they contain milk & soy and may contain gluten.');
+      else if(temp==='blended'){ parts.push('add java chips'); tops.push('java chips'); tf.crunch=true; }
+      else notes.push('Crunchy bits really shine in blended drinks — try the blended version next time!');
+    }
+  }
+  if(ex.includes('foam')){
+    if(temp==='iced'){
+      if(noDairy()) notes.push('Skipped cold foam — it\'s made with dairy. Some stores offer non-dairy cold foam; just ask.');
+      else { const cf = fl.includes('chocolate')?'chocolate cream cold foam': fl.includes('caramel')?'salted caramel cream cold foam':'vanilla sweet cream cold foam'; parts.push(cf); tops.push(cf); tf.foam=true; }
+    } else if(temp==='hot' && d.milky){ parts.push('extra foam'); tops.push('extra milk foam'); }
+    else notes.push('Foam works best on milky hot or iced drinks.');
+  }
+  if(ex.includes('sprinkle')){ const p = (fl.includes('chocolate')||d.flav.includes('chocolate'))?'cocoa powder':'cinnamon powder'; parts.push(`${p} on top`); tops.push(p); }
+
+  // --- pro tips
+  if(lvl>=2){
+    if(d.id==='caramelmac') pro.push('Say "upside down" to have the espresso mixed in instead of layered on top.');
+    if(d.esp && d.esp!=='frap' && A.caf<4 && !fl.includes('plain')) pro.push('Try "blonde espresso" for a lighter, sweeter-tasting shot.');
+    if(d.esp==='std' && A.sweet<=1) pro.push('Ask for "ristretto shots" — shorter pulls, less bitter, more sweetness.');
+    if(temp==='iced' && A.ice!=='light') pro.push('Say "light ice" to get more drink and less ice.');
+    if(temp==='blended') pro.push('Ask for it "affogato-style": a hot espresso shot poured on top.');
+    if(temp==='hot' && d.milky) pro.push('Order it "extra hot" if you sip slowly, or "kid\'s temp" to drink right away.');
+    if(d.teaPumps) pro.push('Add "light lemonade" to an iced tea for a sweet-tangy twist.');
+  }
+
+  if(temp==='iced' && A.ice && A.ice!=='normal') parts.push(A.ice==='light'?'light ice':'extra ice');
+  if(temp==='hot' && A.heat && A.heat!=='normal') parts.push(A.heat==='extra'?'extra hot':"kid's temp");
+  if(A.sleep==='yes' && A.caf>=2 && (d.caf>0||d.esp)) notes.push('You\'ll be sleeping soon — if you want real rest, say "half-caf" or "decaf" instead.');
+  if(A.sleep==='yes' && A.caf<=1 && d.caf<=1) why.push('Low caffeine, so it won\'t mess with your sleep.');
+  const momentWhy={wake:'Built to get you going.',study:'Steady energy for a long focus session.',chill:'Easygoing — made for slow sipping.',treat:'A proper treat. You deserve it.',refresh:'Cold and refreshing for a hot day.',pair:'Not too heavy, so it goes well with food.'};
+  if(momentWhy[A.moment]) why.push(momentWhy[A.moment]);
+  if(typeof A.ctaste==='number' && d.esp) why.push(['','Coffee taste kept soft and sweet, like you wanted.','Smooth, balanced coffee flavor.','Bold coffee flavor front and center.'][A.ctaste]);
+  if(A.adv==='new' && ['shaken','pinkdrink','londonfog','matcha','mangodragon','caramelapple','chai','flatwhite','vscb','honeycitrus','cinnalatte'].includes(d.id)) why.push('Something a little different from the usual.');
+  const orderLine = `${size} ${name}${parts.length?', '+dedupe(parts).join(', '):''}`;
+  // plain description
+  const tempWord={hot:'warm',iced:'cold, iced',blended:'icy, blended'}[temp];
+  const sweetWord=['not-sweet','lightly sweet','sweet','extra-sweet'][lvlS];
+  const plain = `A ${sweetWord}, ${tempWord} drink: ${d.desc}.`;
+  const anyCafe = `${size==='Tall'?'Small':size==='Grande'?'Medium':'Large'} ${temp==='iced'&&!/iced/i.test(d.any)?'iced ':temp==='blended'&&!/frapp|shake/i.test(d.any)?'blended ':''}${d.any}${d.milky&&milkTxt&&!/default/.test(milkTxt)?` with ${milkTxt.replace(' (default)','')}`:''}${lvlS<=1&&d.syrup?', less sweet':''}`;
+
+  // why
+  if(A.cat!=='any' && d.cats.includes(A.cat)) why.unshift(`Fits your ${({coffee:'coffee',tea:'tea',choco:'chocolate & crème',milk:'milky & cozy',fruity:'fruity'})[A.cat]} craving.`);
+  const hit=fl.filter(f=>d.flav.includes(f)&&f!=='plain'); if(hit.length) why.push(`Hits your favorite flavor${hit.length>1?'s':''}: ${hit.join(', ')}.`);
+  if(fl.includes('plain') && d.flav.includes('plain')) why.push('Clean and simple — no fancy flavors.');
+  why.push(`${['Caffeine-free or nearly','Gentle caffeine','Normal caffeine','Strong caffeine','Maximum caffeine'][A.caf]} level, as you asked.`);
+  why.push(`Sweetness tuned to "${['not sweet','a little sweet','just right','dessert'][A.sweet]}"${lowS&&A.sweet>1?' (toned down for less sugar)':''}.`);
+
+  // allergy reminders
+  const sv=[...s];
+  if(sv.includes('nuts')) notes.push('Nut allergy: shared equipment is used for almond milk & nut syrups — tell the barista about your allergy.');
+  if(sv.includes('soy')&&d.syrup&&/mocha/.test(d.syrup)) notes.push('Some chocolate sauces contain soy — double-check with the barista.');
+  if(sv.includes('gluten')) notes.push('Cafés can\'t promise zero cross-contact with gluten — mention it when ordering.');
+  if(noDairy() && temp==='blended') notes.push('Frappuccino bases can vary by store — confirm it\'s dairy-free.');
+  if(sv.includes('vegan')) notes.push('Vegan check: no whip, no drizzle, no cold foam, plant milk only.');
+
+  recipe.push(['Size', `${size} (${sizeOz[size]})`]);
+  if(shotsTxt) recipe.push(['Coffee', shotsTxt]);
+  if(milkTxt) recipe.push(['Milk', milkTxt]);
+  recipe.push(['Sweetness', sweetTxt||'—']);
+  recipe.push(['Toppings', tops.length? dedupe(tops).join(', ') : 'none']);
+
+  if(temp==='iced'&&A.ice) recipe.push(['Ice',{light:'light',normal:'normal',extra:'extra'}[A.ice]]);
+  if(temp==='hot'&&A.heat) recipe.push(['Temp',{kids:"kid's temp (warm)",normal:'regular hot',extra:'extra hot'}[A.heat]]);
+  return {drink:d, temp, name, orderLine, plain, anyCafe, recipe, notes:dedupe(notes), why:dedupe(why), pro, toppingFlags:tf};
+}
+function dedupe(a){ return [...new Set(a)]; }
+
+
+
+/* ================= TIME OF DAY ================= */
+const PH={
+ dawn:{label:'Madaling araw',sky:['#070b1f','#18204a','#33366a'],tint:['#1b2350',.5],sun:null,bld:'#141a36',rays:'#fff',
+  greet:'Gising ka pa? Or gising ka na? Either way, the machine\'s warm. Let\'s find your drink.',music:{tempo:72,prog:'night',mel:.35}},
+ sunrise:{label:'Sunrise',sky:['#3b4a8a','#e8897a','#ffc77a'],tint:['#ff9a6a',.14],sun:[330,500,'#ffb347'],bld:'#5a4a6e',rays:'#ffd2a0',
+  greet:'Early bird! First batch of beans is fresh off the grinder. What are we brewing for you?',music:{tempo:92,prog:'day',mel:.45}},
+ morning:{label:'Morning',sky:['#5db8ee','#a6dcf6','#fff3cc'],tint:['#fff',0],sun:[400,190,'#ffd23f'],bld:'#86a2b8',rays:'#fff6c8',
+  greet:'Magandang umaga! Sun\'s out, shots are pulling. Answer a few quick ones and I\'ll sort you out.',music:{tempo:108,prog:'day',mel:.6}},
+ afternoon:{label:'Afternoon',sky:['#3d9ad9','#86c8ef','#d8efff'],tint:['#ffd27a',.06],sun:[800,150,'#ffe066'],bld:'#7d98ae',rays:'#fff2c0',
+  greet:'Afternoon slump hitting? Tara, let\'s fix that. Ten quick questions, one perfect cup.',music:{tempo:100,prog:'day',mel:.55}},
+ sunset:{label:'Sunset',sky:['#463a7c','#d65f7a','#ffad5a'],tint:['#ff7b3a',.16],sun:[1220,505,'#ff7a3a'],bld:'#5e4366',rays:'#ffb27a',
+  greet:'Golden hour, best hour. Let\'s find something to sip while the sky does its thing.',music:{tempo:90,prog:'day',mel:.45}},
+ night:{label:'Night',sky:['#0f1534','#22336a','#3b4d86'],tint:['#1a2a5a',.38],sun:null,bld:'#1a2244',rays:'#fff',
+  greet:'Evening! Cozy and decaf, or one last push before the deadline? I don\'t judge. Let\'s see.',music:{tempo:80,prog:'night',mel:.4}},
+};
+const PH_ORDER=['dawn','sunrise','morning','afternoon','sunset','night'];
+function phaseForHour(h){ if(h<5) return 'dawn'; if(h<7) return 'sunrise'; if(h<11) return 'morning'; if(h<16) return 'afternoon'; if(h<19) return 'sunset'; return 'night'; }
+let manualPhase=null;
+function curPhase(){ return manualPhase || phaseForHour(new Date().getHours()); }
+function applyPhase(){
+ const p=curPhase(), c=PH[p];
+ document.body.dataset.phase=p;
+ ['s0','s1','s2'].forEach((id,i)=>document.getElementById(id).setAttribute('stop-color',c.sky[i]));
+ const tint=$('#tint'); tint.setAttribute('fill',c.tint[0]); tint.setAttribute('opacity',c.tint[1]);
+ if(c.sun){ const g=$('#sunG'); const low=(p==='sunrise'||p==='sunset'); const sp=isMobile()?[1300,low?470:405]:c.sun; g.setAttribute('transform',`translate(${sp[0]},${sp[1]})`); $('#sun').setAttribute('fill',c.sun[2]); $('#sg0').setAttribute('stop-color',c.sun[2]); }
+ document.documentElement.style.setProperty('--bld',c.bld);
+ $('#r0').setAttribute('stop-color',c.rays);
+ $('#rays').setAttribute('transform', p==='sunset' ? 'translate(1600,0) scale(-1,1)' : '');
+ $('#moon').setAttribute('transform', isMobile() ? 'translate(1290,400)' : p==='dawn' ? 'translate(430,330)' : 'translate(1180,220)');
+ updateChip();
+ if(Jazz.on) Jazz.setMood(p);
+}
+const isMobile=()=>innerWidth<700;
+function fitScene(){
+ const sv=$('#scene');
+ if(isMobile()){ const s=1.1, W=innerWidth/s, H=innerHeight/s, x0=Math.min(1600-W,1320-W/2);
+  sv.setAttribute('viewBox',`${x0.toFixed(1)} 345 ${W.toFixed(1)} ${H.toFixed(1)}`); sv.setAttribute('preserveAspectRatio','xMinYMin slice'); }
+ else { sv.setAttribute('viewBox','0 0 1600 900'); sv.setAttribute('preserveAspectRatio','xMidYMid slice'); }
+}
+let wasMobile=null;
+addEventListener('resize',()=>{ fitScene(); if(wasMobile!==isMobile()){ wasMobile=isMobile(); applyPhase(); } });
+function clock(){ return new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
+function updateChip(){
+ const p=curPhase();
+ const icon = (p==='night'||p==='dawn')
+  ? '<svg width="26" height="26" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 13 26A15 15 0 0 1 30 6z" fill="#fff6d6" stroke="#2a1a12" stroke-width="3.5"/></svg>'
+  : `<svg width="26" height="26" viewBox="0 0 48 48"><g stroke="#2a1a12" stroke-width="3.5" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M9 39l4-4M35 13l4-4"/><circle cx="24" cy="24" r="10" fill="${p==='sunset'||p==='sunrise'?'#ff9a4a':'#ffd23f'}"/></g></svg>`;
+ $('#timeChip').innerHTML = `${icon}<span>${PH[p].label} · ${manualPhase?'preview':clock()}</span>`;
+}
+$('#timeChip').onclick=e=>{
+ e.stopPropagation();
+ const pop=$('#timePop'); pop.classList.toggle('hidden');
+ const live=phaseForHour(new Date().getHours());
+ pop.innerHTML='<b>Peek at another time</b>'+
+  `<button data-p="" class="${!manualPhase?'cur':''}">Use my clock (${PH[live].label})</button>`+
+  PH_ORDER.map(p=>`<button data-p="${p}" class="${manualPhase===p?'cur':''}">${PH[p].label}</button>`).join('');
+ pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{ manualPhase=b.dataset.p||null; applyPhase(); pop.classList.add('hidden'); if(view==='intro') renderIntro(); });
+};
+document.addEventListener('click',e=>{ if(!e.target.closest('#timePop')) $('#timePop').classList.add('hidden'); });
+
+/* ================= SCENE BUILD ================= */
+(function buildScene(){
+ // stars
+ let s=''; for(let i=0;i<46;i++){ const x=200+Math.random()*1200, y=130+Math.random()*230, r=Math.random()*1.8+1;
+  s+= i%7===0 ? `<path class="star" style="animation-delay:${-Math.random()*3}s" d="M${x} ${y-6}l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6d6"/>`
+             : `<circle class="star" style="animation-delay:${-Math.random()*3}s" cx="${x}" cy="${y}" r="${r}" fill="#fff6d6"/>`; }
+ $('#stars').innerHTML=s;
+ // skyline
+ let k='', x=190, seed=7; const rnd=()=>{seed=(seed*9301+49297)%233280; return seed/233280;};
+ while(x<1410){ const w=50+rnd()*80, h=70+rnd()*170, y=500-h;
+  k+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--bld)" stroke="#2a1a12" stroke-width="3"/>`;
+  if(rnd()<.3) k+=`<rect x="${x+w*0.3}" y="${y-18}" width="${w*0.4}" height="18" style="fill:var(--bld)" stroke="#2a1a12" stroke-width="3"/>`;
+  for(let wy=y+14; wy<495; wy+=22) for(let wx=x+10; wx<x+w-14; wx+=18){
+   k+=`<rect x="${wx}" y="${wy}" width="8" height="11" fill="#2a1a12" opacity=".25"/>`;
+   if(rnd()<.45) k+=`<rect class="bwin" x="${wx}" y="${wy}" width="8" height="11" fill="#ffd77a"/>`; }
+  x+=w+4+rnd()*14; }
+ $('#skyline').innerHTML=k;
+ // jeepneys (original cartoon)
+ const jeep=(body,stripe,flip)=>`<g class="body" ${flip?'transform="translate(280,0) scale(-1,1)"':''} stroke="#2a1a12" stroke-width="4" stroke-linejoin="round">
+   <ellipse class="beam" cx="320" cy="70" rx="60" ry="18" fill="url(#glow)" stroke="none"/>
+   <path d="M14 22h214v12H14z" fill="#e9a93a"/><path d="M40 22v-10h80v10" fill="#c4492d"/>
+   <text x="80" y="20" font-family="Lilita One" font-size="10" text-anchor="middle" fill="#fff" stroke="none" ${flip?'transform="translate(160,0) scale(-1,1)"':''}>KAPE</text>
+   <path d="M18 34h200v54H18z" fill="${body}"/>
+   ${[0,1,2,3,4,5].map(i=>`<rect x="${26+i*30}" y="40" width="22" height="18" rx="3" fill="#34495e"/>`).join('')}
+   <path d="M18 68h200" stroke="${stripe}" stroke-width="6"/><path d="M18 77h200" stroke="#2f7f7a" stroke-width="4"/>
+   <path d="M218 52h38c8 0 14 6 14 14v22h-52z" fill="#c4492d"/><path d="M218 34l10 18h-10z" fill="#9fc6e0"/>
+   <path d="M246 52l8-14 6 14z" fill="#d8dde3"/>
+   <circle cx="268" cy="66" r="5" fill="#ffe8a0"/>
+   <rect x="10" y="84" width="268" height="8" rx="3" fill="#8d99a6"/>
+   <g transform="translate(62,94)"><g class="wheel"><circle r="16" fill="#2a1a12"/><circle r="7" fill="#d8dde3"/><path d="M0 -7v14" stroke="#2a1a12" stroke-width="3"/></g></g>
+   <g transform="translate(228,94)"><g class="wheel"><circle r="16" fill="#2a1a12"/><circle r="7" fill="#d8dde3"/><path d="M0 -7v14" stroke="#2a1a12" stroke-width="3"/></g></g>
+ </g>`;
+ $('#jeep').innerHTML=`<g transform="scale(.62)">${jeep('#d8dde3','#c4492d',false)}</g>`;
+ $('#jeep2').innerHTML=`<g transform="scale(.5)">${jeep('#f2c14e','#2f7f7a',true)}</g>`;
+ // awning scallops
+ let a=''; for(let i=0;i<31;i++){ const ax=190+i*40; a+=`<path d="M${ax} 120h40v14a20 20 0 0 1-40 0z" fill="${i%2?'#f2efe6':'#2f7f7a'}" stroke="#2a1a12" stroke-width="3"/>`; }
+ $('#awning').innerHTML=a;
+ // lamps + glows
+ let L='', G='';
+ [330,640,960,1270].forEach((lx,i)=>{
+  L+=`<g transform="translate(${lx},0)"><g class="lamp" style="animation-delay:${-i*1.4}s">
+    <path d="M0 44V${120+(i%2)*18}" stroke="#2a1a12" stroke-width="4"/>
+    <g transform="translate(0,${120+(i%2)*18})"><path d="M-34 36C-34 8-18 0 0 0s34 8 34 36z" fill="${i%2?'#2f7f7a':'#e9a93a'}" stroke="#2a1a12" stroke-width="4"/>
+    <ellipse cx="0" cy="38" rx="12" ry="7" fill="#fff3b0" stroke="#2a1a12" stroke-width="3"/></g></g></g>`;
+  G+=`<circle class="lampglow" cx="${lx}" cy="${200+(i%2)*18}" r="190" fill="url(#glow)"/>`;
+ });
+ $('#lamps').innerHTML=L; $('#glows').innerHTML=G;
+})();
+
+/* ================= JAZZ ENGINE (generated live, no files) ================= */
+const NOTE={C:0,Db:1,D:2,Eb:3,E:4,F:5,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
+const QUAL={m7:[0,3,7,10,14],m9:[0,3,7,10,14],M9:[0,4,7,11,14],d13:[0,4,7,10,21],d7b9:[0,4,7,10,13],m7b5:[0,3,6,10,17],m6:[0,3,7,9,14]};
+const PROGS={
+ day:[['G','m7'],['C','d13'],['F','M9'],['D','d7b9'],['G','m7'],['C','d13'],['A','m7'],['D','d7b9'],['Bb','M9'],['Eb','d13'],['A','m7'],['D','d7b9'],['G','m7'],['C','d13'],['F','M9'],['F','M9']],
+ night:[['E','m7b5'],['A','d7b9'],['D','m9'],['D','m9'],['G','m9'],['C','d13'],['F','M9'],['Bb','M9'],['E','m7b5'],['A','d7b9'],['D','m9'],['B','m7b5'],['Bb','M9'],['A','d7b9'],['D','m6'],['D','m6']],
+};
+const Jazz={ctx:null,on:false,vol:.6,bar:0,timer:null,mood:PH.morning.music,
+ init(){
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return false;
+  const c=this.ctx=new C();
+  this.master=c.createGain(); this.master.gain.value=0;
+  const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=6000;
+  const comp=c.createDynamicsCompressor(); comp.threshold.value=-20; comp.ratio.value=3;
+  this.master.connect(lp); lp.connect(comp); comp.connect(c.destination);
+  this.rev=c.createConvolver(); this.rev.buffer=this.impulse(2.6);
+  const rg=c.createGain(); rg.gain.value=.32; this.rev.connect(rg); rg.connect(this.master);
+  this.nb=this.noiseBuf(1);
+  this.crackle();
+  return true;
+ },
+ impulse(sec){ const c=this.ctx,len=c.sampleRate*sec,b=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);} return b; },
+ noiseBuf(sec){ const c=this.ctx,len=c.sampleRate*sec,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; return b; },
+ out(node,wet){ node.connect(this.master); if(wet){ const s=this.ctx.createGain(); s.gain.value=wet; node.connect(s); s.connect(this.rev);} },
+ hz(m){ return 440*Math.pow(2,(m-69)/12); },
+ crackle(){ // vinyl hiss + pops
+  const c=this.ctx,len=c.sampleRate*4,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++){ d[i]=(Math.random()*2-1)*0.06; if(Math.random()<0.0004) d[i]=(Math.random()*2-1)*0.9; }
+  const src=c.createBufferSource(); src.buffer=b; src.loop=true;
+  const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2200; bp.Q.value=.5;
+  const g=c.createGain(); g.gain.value=.16; src.connect(bp); bp.connect(g); g.connect(this.master); src.start();
+ },
+ ep(t,m,dur,v){ // electric piano (FM)
+  const c=this.ctx,f=this.hz(m),car=c.createOscillator(),mod=c.createOscillator(),mg=c.createGain(),g=c.createGain();
+  car.frequency.value=f; mod.frequency.value=f; mg.gain.setValueAtTime(f*1.4,t); mg.gain.exponentialRampToValueAtTime(f*.12,t+.9);
+  mod.connect(mg); mg.connect(car.frequency); car.connect(g);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.008); g.gain.exponentialRampToValueAtTime(v*.3,t+.6); g.gain.setTargetAtTime(0,t+dur,.15);
+  this.out(g,.4); car.start(t); mod.start(t); car.stop(t+dur+1.2); mod.stop(t+dur+1.2);
+ },
+ bass(t,m,dur,v){
+  const c=this.ctx,f=this.hz(m),o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();
+  o.type='triangle'; o.frequency.value=f; o2.type='sine'; o2.frequency.value=f;
+  lp.type='lowpass'; lp.frequency.setValueAtTime(900,t); lp.frequency.exponentialRampToValueAtTime(380,t+.25);
+  o.connect(lp); o2.connect(lp); lp.connect(g);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(v*.45,t+.22); g.gain.setTargetAtTime(0,t+dur*.92,.04);
+  this.out(g,.06); o.start(t); o2.start(t); o.stop(t+dur+.4); o2.stop(t+dur+.4);
+ },
+ ride(t,v){
+  const c=this.ctx,s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=this.nb; hp.type='highpass'; hp.frequency.value=7000; s.connect(hp); hp.connect(g);
+  g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0005,t+.45);
+  this.out(g,.25); s.start(t,Math.random()*.5); s.stop(t+.5);
+  const o=c.createOscillator(),og=c.createGain(); o.type='square'; o.frequency.value=5200+Math.random()*80; o.connect(og);
+  og.gain.setValueAtTime(v*.06,t); og.gain.exponentialRampToValueAtTime(.0001,t+.3); this.out(og,.2); o.start(t); o.stop(t+.32);
+ },
+ brush(t,v,len=.14){
+  const c=this.ctx,s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=this.nb; bp.type='bandpass'; bp.frequency.value=2600; bp.Q.value=.6; s.connect(bp); bp.connect(g);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0005,t+len);
+  this.out(g,.15); s.start(t,Math.random()*.5); s.stop(t+len+.05);
+ },
+ kick(t,v){
+  const c=this.ctx,o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(95,t); o.frequency.exponentialRampToValueAtTime(42,t+.12);
+  o.connect(g); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0005,t+.22); this.out(g,0); o.start(t); o.stop(t+.25);
+ },
+ vibe(t,m,v){
+  const c=this.ctx,f=this.hz(m),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),trem=c.createOscillator(),tg=c.createGain(),amp=c.createGain();
+  o.frequency.value=f; o2.frequency.value=f*4; g2.gain.value=.12;
+  o.connect(amp); o2.connect(g2); g2.connect(amp);
+  trem.frequency.value=5.2; tg.gain.value=.35; trem.connect(tg); tg.connect(amp.gain); amp.gain.value=.65;
+  amp.connect(g); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.005); g.gain.exponentialRampToValueAtTime(.0005,t+1.6);
+  this.out(g,.5); [o,o2,trem].forEach(x=>{x.start(t); x.stop(t+1.7);});
+ },
+ clink(){ if(!this.on) return; const t=this.ctx.currentTime; this.vibe(t,96,.05); this.vibe(t+.06,103,.03); },
+ setMood(p){ this.mood=PH[p].music; },
+ barDur(){ return 4*60/this.mood.tempo; },
+ playBar(t0){
+  const prog=PROGS[this.mood.prog], L=prog.length;
+  const [rn,qn]=prog[this.bar%L], [nrn]=prog[(this.bar+1)%L];
+  const q=QUAL[qn], beat=60/this.mood.tempo, sw=beat*.64;
+  const low=n=>36+((NOTE[n]+12-0)%12); // C2..B2
+  let br=low(rn); if(br>43) br-=12; let nr=low(nrn); if(nr>43) nr-=12;
+  // walking bass
+  const pats=[[0,q[1],q[2],null],[0,q[2],q[3]-12+12,null],[0,12,q[2],null],[0,q[1],q[2]+0,null],[0,-5,q[1],null]];
+  const p=pats[Math.floor(Math.random()*pats.length)];
+  const app = nr + (Math.random()<.5?1:-1) + ((nr+1)-br>14?-12:0);
+  for(let i=0;i<4;i++){ const m = p[i]===null ? app : br+p[i]; this.bass(t0+i*beat, m, beat*.95, i===0?.5:.42);
+   if(i===2 && Math.random()<.18) this.bass(t0+i*beat+sw, br+p[i]+(Math.random()<.5?2:-1), beat*.3,.25); }
+  // drums: ride "ding ding-a ding", brushes on 2 & 4
+  for(let i=0;i<4;i++){ this.ride(t0+i*beat, i%2?.11:.08); if(i%2){ this.ride(t0+i*beat+sw,.05); this.brush(t0+i*beat,.12); }
+   if(i%2===0) this.kick(t0+i*beat,.18); }
+  if(Math.random()<.35) this.brush(t0+3*beat+sw,.07,.08);
+  // piano comping (rootless voicings)
+  let vr=50+((NOTE[rn]+12-2)%12); // D3..C#4 region
+  const voic=[q[1],q[3],q[4]].map(x=>vr+x).concat(Math.random()<.5?[vr+q[2]+12]:[]);
+  const comp=[[[sw,.5],[2*beat,.9]],[[0,1.6*beat],[2*beat+sw,.6]],[[beat+sw,.6],[3*beat,.5]],[[0,.7],[beat+sw,.4],[3*beat+sw,.35]],[[sw,1.4*beat]]];
+  comp[Math.floor(Math.random()*comp.length)].forEach(([o,d])=>{ voic.forEach((m,j)=>this.ep(t0+o+j*.008,m,d,.055)); });
+  // vibraphone noodles
+  if(Math.random()<this.mood.mel){
+   const pool=[...new Set(q.map(x=>{let m=NOTE[rn]+60+x; while(m<69) m+=12; while(m>86) m-=12; return m;}))].sort((a,b)=>a-b);
+   let idx=Math.floor(Math.random()*pool.length), k=Math.floor(Math.random()*3), n=2+Math.floor(Math.random()*4);
+   for(let j=0;j<n && k<8;j++){ const tt=t0+Math.floor(k/2)*beat+(k%2?sw:0); this.vibe(tt,pool[idx],.07);
+    idx=Math.max(0,Math.min(pool.length-1, idx+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*2)))); k+=1+Math.floor(Math.random()*2); }
+  }
+ },
+ tick(){ while(this.next < this.ctx.currentTime+.5){ this.playBar(this.next); this.next+=this.barDur(); this.bar++; } },
+ start(){
+  if(!this.ctx && !this.init()) return;
+  this.ctx.resume(); this.setMood(curPhase()); this.on=true;
+  const t=this.ctx.currentTime; this.master.gain.cancelScheduledValues(t); this.master.gain.setValueAtTime(this.master.gain.value,t); this.master.gain.linearRampToValueAtTime(this.vol*.55,t+1.2);
+  if(!this.timer){ this.bar=0; this.next=t+.15; this.timer=setInterval(()=>this.tick(),100); }
+  document.body.classList.add('playing'); musicUI();
+ },
+ stop(){
+  this.on=false; if(!this.ctx) return; const t=this.ctx.currentTime;
+  this.master.gain.cancelScheduledValues(t); this.master.gain.setValueAtTime(this.master.gain.value,t); this.master.gain.linearRampToValueAtTime(0,t+.5);
+  setTimeout(()=>{ if(!this.on){ clearInterval(this.timer); this.timer=null; this.ctx.suspend(); } },700);
+  document.body.classList.remove('playing'); musicUI();
+ },
+ setVol(v){ this.vol=v; if(this.on){ const t=this.ctx.currentTime; this.master.gain.setTargetAtTime(v*.55,t,.1);} }
+};
+let userMuted=false;
+function musicUI(){
+ const b=$('#musicBtn');
+ b.classList.toggle('on',Jazz.on);
+ b.innerHTML=`<svg class="vinyl" width="26" height="26" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#1d1d1d" stroke="#2a1a12" stroke-width="3"/><circle cx="24" cy="24" r="14" fill="none" stroke="#555" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="#c4492d"/><circle cx="24" cy="24" r="1.8" fill="#fff"/></svg><span>${Jazz.on?'Jazz: on':'Play jazz'}</span>`;
+}
+$('#musicBtn').onclick=()=>{ if(Jazz.on){ userMuted=true; Jazz.stop(); } else { userMuted=false; Jazz.start(); } };
+$('#vol').oninput=e=>Jazz.setVol(+e.target.value);
+musicUI();
+
+/* ================= BARISTA (original character: Kuya Joe) ================= */
+function barista(){
+ return `<svg class="barista" id="joe" viewBox="0 0 160 175" aria-hidden="true"><g stroke="#2a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M14 175c0-36 28-52 66-52s66 16 66 52z" fill="#f2efe6"/>
+  <path d="M48 175v-44h64v44" fill="#2f7f7a"/><path d="M48 131l-10-8M112 131l10-8" fill="none"/>
+  <rect x="68" y="146" width="24" height="14" rx="2" fill="#e9a93a"/>
+  <path d="M60 124l20 14 20-14" fill="#f2efe6"/>
+  <g class="head">
+   <rect x="66" y="102" width="28" height="24" fill="#c98a5c"/>
+   <circle cx="40" cy="80" r="10" fill="#e3a877"/><circle cx="120" cy="80" r="10" fill="#e3a877"/>
+   <ellipse cx="80" cy="76" rx="40" ry="42" fill="#e3a877"/>
+   <path d="M40 60c0-26 18-40 40-40s40 14 40 40z" fill="#7a4a2c"/>
+   <path d="M38 60h78c14 0 24 4 24 11H42z" fill="#5c3520"/>
+   <path d="M52 44q28-14 56 0" fill="none" stroke="#9a6440" stroke-width="3"/>
+   <path d="M56 70q8-6 16 0M88 70q8-6 16 0" fill="none" stroke-width="4.5"/>
+   <circle cx="64" cy="82" r="12" fill="rgba(255,255,255,.35)"/><circle cx="96" cy="82" r="12" fill="rgba(255,255,255,.35)"/>
+   <path d="M76 82q4-3 8 0" fill="none"/>
+   <ellipse class="eye" cx="64" cy="83" rx="3.6" ry="5" fill="#2a1a12" stroke="none"/><ellipse class="eye" cx="96" cy="83" rx="3.6" ry="5" fill="#2a1a12" stroke="none"/>
+   <path d="M80 86q-6 10 1 12" fill="none" stroke-width="3.5"/>
+   <path d="M56 104c6-9 17-9 24-3 7-6 18-6 24 3-9 5-15 2-24-1-9 3-15 6-24 1z" fill="#3b2416"/>
+   <path class="m-closed" d="M72 110q8 5 16 0" fill="none" stroke-width="3.5"/>
+   <ellipse class="m-open" cx="80" cy="111" rx="7" ry="5" fill="#7a2a1a"/>
+   <ellipse cx="50" cy="96" rx="6" ry="3.5" fill="#d9775a" stroke="none" opacity=".5"/><ellipse cx="110" cy="96" rx="6" ry="3.5" fill="#d9775a" stroke="none" opacity=".5"/>
+  </g></g></svg>`;
+}
+function talk(ms=1100){ const j=$('#joe'); if(!j) return; j.classList.add('talking'); clearTimeout(talk.t); talk.t=setTimeout(()=>j.classList.remove('talking'),ms); }
+
+/* ================= VIEWS ================= */
+let step=0, view='intro'; const A={}; let ranked=[];
+const V=()=>$('#view');
+
+function renderIntro(){
+ view='intro';
+ const p=curPhase();
+ V().innerHTML=`<div class="slidein">
+  <div class="intro">
+   ${barista()}
+   <div class="bubble"><div class="who">Kuya Joe · head barista</div><h2>Hey there! Can't decide what to order?</h2><p>${PH[p].greet}</p></div>
+  </div>
+  <div class="howto">
+   <div><b>1. Answer a few questions</b>Mood, cravings, caffeine, taste, milk, allergies.</div>
+   <div><b>2. Get matched</b>Coffee, tea, chocolate, milky or fruity — whatever fits you.</div>
+   <div><b>3. Order like a pro</b>I'll write the exact line to say at the counter.</div>
+  </div>
+  <div class="introbtns">
+   <button class="btn brick" id="startBtn">Start my order</button>
+   <button class="btn paper" id="menuBtn">${ico('menu',26)} ${MENU.on?`Café menu: ${pool().length} drinks`:'Set my café\'s menu'}</button>
+  </div>
+  <p class="menuhint">${MENU.on?'Only drinks from your café\'s menu will be recommended. <a href="#" id="menuOff">Use full menu instead</a>':'Optional: tell me what your café serves and I\'ll only pick from that.'}</p>
+  <p class="disclaimer" style="color:#cfd8cf">For first-timers, regulars and coffee nerds alike. Tip: tap the record at the top for jazz.</p>
+ </div>`;
+ talk(1600);
+ $('#startBtn').onclick=()=>{ if(!userMuted && !Jazz.on) Jazz.start(); step=0; renderQ(); scrollBoardTop(); };
+ $('#menuBtn').onclick=()=>{ renderMenu(); scrollBoardTop(); };
+ const mo=$('#menuOff'); if(mo) mo.onclick=e=>{ e.preventDefault(); MENU.on=false; saveMenu(); renderIntro(); };
+}
+
+const visQ=()=>Q.filter(q=>!q.when||q.when());
+function beansBar(qs){
+ return `<div class="beans">${qs.map((_,i)=>`<svg class="bean ${i<step?'done':i===step?'now':''}" viewBox="0 0 20 26"><ellipse cx="10" cy="13" rx="8" ry="11"/><path d="M7 4q6 9 0 18"/></svg>`).join('')}<span>${step+1} / ${qs.length}</span></div>`;
+}
+function answered(q){ const a=A[q.id]; return q.type==='one' ? a!==undefined : (a && a.length>0); }
+let advancing=false;
+function scrollBoardTop(){ const top=$('#board').getBoundingClientRect().top+scrollY-10; if(scrollY>top) window.scrollTo({top,behavior:'smooth'}); }
+function renderQ(){
+ view='quiz'; advancing=false;
+ const qs=visQ(); if(step>=qs.length) step=qs.length-1; if(step<0) step=0;
+ const q=qs[step];
+ V().innerHTML=`<div class="slidein">
+  ${beansBar(qs)}
+  <div class="qhead">${barista()}<div class="bubble"><div class="who">Kuya Joe asks</div><h2>${q.title}</h2><p>${q.hint||''} <b id="picked"></b></p></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="nav">
+   <button class="btn paper" id="backBtn">Back</button>
+   <button class="btn" id="nextBtn">${step===qs.length-1?'Show my drink':'Next'}</button>
+  </div></div>`;
+ talk();
+ const box=$('#opts');
+ q.opts.forEach(o=>{
+  const b=document.createElement('button'); b.className='opt'; b.type='button';
+  b.innerHTML=`${ico(o.ic)}<span><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</span>`;
+  b.onclick=()=>pick(q,o);
+  box.appendChild(b);
+ });
+ updateSel(q);
+ $('#nextBtn').onclick=()=>{ if(!advancing && answered(q)){ advancing=true; advance(); } };
+ $('#backBtn').onclick=()=>{ if(step===0) renderIntro(); else { step--; renderQ(); } };
+}
+function updateSel(q){
+ document.querySelectorAll('#opts .opt').forEach((b,i)=>{ const o=q.opts[i];
+  b.classList.toggle('sel', q.type==='one' ? A[q.id]===o.v : (A[q.id]||[]).includes(o.v)); });
+ $('#picked').textContent = q.type==='multi' ? `· ${(A[q.id]||[]).length} picked` : '';
+ $('#nextBtn').disabled=!answered(q);
+}
+function pick(q,o){
+ if(advancing) return;
+ Jazz.clink();
+ if(q.type==='one'){ A[q.id]=o.v; updateSel(q); advancing=true; setTimeout(advance,320); return; }
+ let arr=A[q.id]||[];
+ if(o.v===q.none) arr = arr.includes(o.v)?[]:[o.v];
+ else { arr=arr.filter(x=>x!==q.none); if(arr.includes(o.v)) arr=arr.filter(x=>x!==o.v); else { if(arr.length>=q.max) arr.shift(); arr.push(o.v); } }
+ A[q.id]=arr; updateSel(q);
+}
+function advance(){
+ const qs=visQ();
+ if(step<qs.length-1){ step++; renderQ(); scrollBoardTop(); } else finish();
+}
+
+/* ================= CAFÉ MENU (optional: only recommend what the café serves) ================= */
+const CATCOL={coffee:'#a8703f',tea:'#b6c95a',choco:'#6a3b22',milk:'#f3e3c6',fruity:'#e8456b'};
+const CATNAME={coffee:'Coffee',tea:'Tea',choco:'Chocolate & crème',milk:'Milky & cozy',fruity:'Fruity'};
+let MENU={on:false,ids:[],custom:[]};
+try{ const m=JSON.parse(localStorage.getItem('pc_menu')||'null'); if(m&&Array.isArray(m.ids)) MENU=m; }catch(e){}
+function saveMenu(){ try{ localStorage.setItem('pc_menu',JSON.stringify(MENU)); }catch(e){} }
+function allDrinks(){ return D.concat(MENU.custom||[]); }
+function pool(){ if(!MENU.on) return D; const set=new Set(MENU.ids); return allDrinks().filter(d=>set.has(d.id)); }
+function dName(d){ return Object.values(d.temps)[0]; }
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function keysOf(d){ return [...Object.values(d.temps), d.any].map(norm); }
+function guessDrink(name){
+ const n=norm(name), has=(...w)=>w.some(x=>n.includes(x));
+ const blended=has('frapp','blended','frappe','shake','smoothie','slush');
+ const iced=has('iced','cold','ice ');
+ const hot=has('hot','steamed','warm');
+ let cat = has('matcha','chai','tea','earl grey','oolong','jasmine','hojicha') ? 'tea'
+   : has('refresher','lemonade','berry','mango','dragon','fruit','strawberry','peach','passion','apple','lychee','citrus','yuzu') ? 'fruity'
+   : has('chocolate','choco','cocoa','cookie','oreo','s mores','smores') && !has('mocha','espresso','coffee') ? 'choco'
+   : has('espresso','latte','americano','coffee','mocha','macchiato','cappuccino','brew','cortado','flat white','frappuccino','spanish','affogato','dirty') ? 'coffee'
+   : has('milk','creme','cream','steamer','ube','taro') ? 'milk' : 'coffee';
+ const flav=[]; const fm={chocolate:['choco','cocoa','mocha','oreo','cookie'],caramel:['caramel','dulce','toffee','butterscotch','brown sugar'],vanilla:['vanilla','sweet cream'],nutty:['hazelnut','almond','pistachio','nut','macadamia'],fruity:['berry','mango','strawberry','fruit','peach','lemon','passion','apple','lychee','dragon','citrus','yuzu'],matcha:['matcha'],spiced:['cinnamon','chai','spice','ginger','pumpkin'],floral:['lavender','rose','jasmine','floral','earl grey','honey']};
+ for(const k in fm) if(fm[k].some(w=>n.includes(w))) flav.push(k);
+ if(!flav.length) flav.push('plain');
+ const milky = has('latte','milk','cream','creme','frapp','macchiato','cappuccino','mocha','flat white','cortado','steamer','shake','spanish','ube','taro','chai','matcha') || cat==='milk' || cat==='choco';
+ const temps={}; const base=name.trim().replace(/\s+/g,' ').replace(/\b([a-z])/g,(m,c)=>c.toUpperCase());
+ if(blended) temps.blended=base; else { if(iced||!hot) temps.iced=base; if(hot||!iced) temps.hot=base; }
+ const esp = cat==='coffee' ? (blended?'frap':(has('cold brew')?null:'std')) : null;
+ const caf = cat==='coffee' ? (blended?1:2) : cat==='tea' ? (has('herbal','chamomile','mint','rooibos','hibiscus')?0:1) : has('refresher')?1:0;
+ const sweet = has('americano','black','brew','espresso')&&!milky ? 0 : (flav[0]==='plain'?1:2) + (has('frapp','shake','white choc','dulce','oreo')?1:0);
+ return {id:'c_'+Math.random().toString(36).slice(2,8), custom:true, cats:[cat], temps, caf, esp, flav, sweet:Math.min(3,sweet), milky, syrup:null,
+   whipDefault: blended, color:CATCOL[cat], desc:'from your café\'s menu', any:base};
+}
+function matchLine(line){
+ const n=norm(line); if(n.length<3) return null;
+ let best=null,bs=0;
+ for(const d of D){ for(const k of keysOf(d)){ let sc=0;
+   if(n===k) sc=100; else if(n.includes(k) && k.length/n.length>=0.6) sc=60+k.length; else if(k.includes(n)&&n.length>=5) sc=40+n.length;
+   if(sc>bs){bs=sc;best=d;} } }
+ return best;
+}
+function renderMenu(){
+ view='menu';
+ V().innerHTML=`<div class="slidein">
+  <div class="qhead">${barista()}<div class="bubble"><div class="who">Your café's menu</div><h2>What does your café actually serve?</h2>
+   <p>Tick the drinks on their menu, search for one, or paste their whole menu. I'll only recommend from what you pick.</p></div></div>
+  <div class="msearch"><svg viewBox="0 0 48 48" width="24" height="24"><g ${IS}><circle cx="20" cy="20" r="12" fill="#fff"/><path d="M29 29l12 12" fill="none" stroke-width="5"/></g></svg>
+   <input id="mq" type="search" placeholder="Search or add a drink (e.g. Spanish latte)" autocomplete="off"></div>
+  <div class="mtools">
+   <span id="mcount" class="mcount"></span>
+   <button class="minibtn" id="mPaste">Paste a menu</button>
+   <button class="minibtn" id="mAll">Select all</button>
+   <button class="minibtn" id="mNone">Clear</button>
+  </div>
+  <div id="pastebox" class="pastebox hidden">
+   <textarea id="mtext" rows="6" placeholder="Paste or type the menu here, one drink per line or separated by commas. Example:&#10;Caffè Latte&#10;Spanish Latte&#10;Iced Americano, Matcha Latte, Hot Chocolate"></textarea>
+   <button class="btn teal" id="mParse">Add these drinks</button> <span id="mres" class="mres"></span>
+  </div>
+  <div id="mlist" class="mlist"></div>
+  <div class="nav">
+   <button class="btn paper" id="mOff">Use full menu</button>
+   <button class="btn" id="mDone">Done</button>
+  </div></div>`;
+ talk();
+ const draw=()=>{
+  const q=norm($('#mq').value), set=new Set(MENU.ids);
+  const list=allDrinks().filter(d=>!q || keysOf(d).some(k=>k.includes(q)) || (d.cats[0]&&CATNAME[d.cats[0]].toLowerCase().includes(q)));
+  let html='';
+  if(q && !allDrinks().some(d=>keysOf(d).some(k=>k===q))) html+=`<button class="madd" id="mAddOne">+ Add "<b>${esc($('#mq').value.trim())}</b>" as a drink on this menu</button>`;
+  for(const c of ['coffee','tea','choco','milk','fruity']){
+   const items=list.filter(d=>d.cats[0]===c); if(!items.length) continue;
+   html+=`<div class="mcat">${CATNAME[c]}</div>`;
+   html+=items.map(d=>`<label class="mrow ${set.has(d.id)?'on':''}" data-id="${d.id}"><input type="checkbox" ${set.has(d.id)?'checked':''}><span class="tick"></span>
+     <span class="mname"><b>${esc(dName(d))}</b><small>${esc(Object.keys(d.temps).join(' · '))}${d.custom?' · your item':''}</small></span>
+     ${d.custom?`<button class="mx" data-x="${d.id}" title="Remove">&times;</button>`:''}</label>`).join('');
+  }
+  if(!html) html='<p class="empty">Nothing found.</p>';
+  $('#mlist').innerHTML=html;
+  $('#mcount').textContent = `${MENU.ids.length} selected`;
+  $('#mlist').querySelectorAll('.mrow input').forEach(inp=>inp.onchange=()=>{ const id=inp.closest('.mrow').dataset.id;
+   if(inp.checked) MENU.ids.push(id); else MENU.ids=MENU.ids.filter(x=>x!==id);
+   inp.closest('.mrow').classList.toggle('on',inp.checked); $('#mcount').textContent=`${MENU.ids.length} selected`; saveMenu(); });
+  $('#mlist').querySelectorAll('.mx').forEach(b=>b.onclick=e=>{ e.preventDefault(); const id=b.dataset.x; MENU.custom=MENU.custom.filter(d=>d.id!==id); MENU.ids=MENU.ids.filter(x=>x!==id); saveMenu(); draw(); });
+  const ad=$('#mAddOne'); if(ad) ad.onclick=()=>{ const d=guessDrink($('#mq').value); MENU.custom.push(d); MENU.ids.push(d.id); saveMenu(); $('#mq').value=''; draw(); };
+ };
+ $('#mq').oninput=draw;
+ $('#mq').onkeydown=e=>{ if(e.key==='Enter'){ const ad=$('#mAddOne'); const first=$('#mlist .mrow:not(.on) input'); if(ad && !$('#mlist .mrow')) ad.click(); else if(first){ first.checked=true; first.onchange(); } } };
+ $('#mPaste').onclick=()=>$('#pastebox').classList.toggle('hidden');
+ $('#mAll').onclick=()=>{ MENU.ids=allDrinks().map(d=>d.id); saveMenu(); draw(); };
+ $('#mNone').onclick=()=>{ MENU.ids=[]; saveMenu(); draw(); };
+ $('#mParse').onclick=()=>{
+  const lines=$('#mtext').value.split(/[\n,;•·|]+/).map(x=>x.replace(/[₱$]?\s*\d+([.,]\d+)?\s*(php|pesos?)?/gi,'').trim()).filter(x=>x.length>=3);
+  let hit=0, added=0; const set=new Set(MENU.ids);
+  for(const l of lines){ const d=matchLine(l);
+   if(d){ if(!set.has(d.id)){ MENU.ids.push(d.id); set.add(d.id);} hit++; }
+   else if(!MENU.custom.some(c=>norm(c.any)===norm(l))){ const c=guessDrink(l); MENU.custom.push(c); MENU.ids.push(c.id); set.add(c.id); added++; } }
+  saveMenu(); $('#mres').textContent=`Matched ${hit}, added ${added} new.`; $('#mtext').value=''; draw();
+ };
+ $('#mOff').onclick=()=>{ MENU.on=false; saveMenu(); renderIntro(); };
+ $('#mDone').onclick=()=>{ MENU.on=MENU.ids.length>0; saveMenu(); renderIntro(); };
+ draw();
+}
+
+/* result cup illustration */
+function cupArt(r){
+ const c=r.drink.color, temp=r.temp, ex=r.toppingFlags, ice=temp!=='hot';
+ let lid='',straw='',top='',cubes='',sleeve='',foam='';
+ const S='stroke="#2a1a12" stroke-width="5" stroke-linejoin="round"';
+ if(temp==='hot'){
+  lid=`<path d="M46 70h118l-6-18H52z" fill="#f2efe6" ${S}/><rect x="38" y="68" width="134" height="14" rx="7" fill="#fff" ${S}/>`;
+  sleeve=`<path d="M52 124h106l-4 44H56z" fill="#a0673f" ${S}/><circle cx="105" cy="146" r="14" fill="#2f7f7a" stroke="#2a1a12" stroke-width="4"/><path d="M98 146q7-10 14 0q-7 10-14 0z" fill="#e9a93a" stroke="#2a1a12" stroke-width="2.5"/>`;
+  if(ex.whip) top=`<path d="M60 54q-4-16 14-16q4-14 22-10q10-12 24-2q16-4 18 12q14 4 8 16z" fill="#fffdf7" ${S}/>`;
+ } else {
+  straw=`<g transform="rotate(12 118 60)"><rect x="112" y="${temp==='blended'?2:18}" width="13" height="84" rx="4" fill="#e9a93a" ${S}/><path d="M112 ${temp==='blended'?20:36}h13M112 ${temp==='blended'?40:56}h13" stroke="#c4492d" stroke-width="5"/></g>`;
+  if(temp==='blended'||ex.whip){ top=`<path d="M48 84q-6-18 14-20q2-18 22-14q10-16 28-4q18-10 26 8q20 0 16 22z" fill="#fffdf7" ${S}/>`; lid=`<path d="M40 84q65-66 130 0z" fill="rgba(255,255,255,.3)" ${S}/>`; }
+  else lid=`<rect x="38" y="76" width="134" height="12" rx="6" fill="#fff" ${S}/>`;
+  if(temp==='iced') cubes=`<g fill="rgba(255,255,255,.7)" stroke="#2a1a12" stroke-width="3"><rect x="66" y="100" width="24" height="22" rx="5" transform="rotate(-10 78 111)"/><rect x="112" y="112" width="22" height="20" rx="5" transform="rotate(14 123 122)"/><rect x="84" y="142" width="20" height="18" rx="5" transform="rotate(6 94 151)"/></g>`;
+  if(ex.foam && temp==='iced') foam=`<path d="M47 90h116l-2 20H49z" fill="#fff6e6"/>`;
+  sleeve=`<circle cx="105" cy="168" r="14" fill="#2f7f7a" stroke="#2a1a12" stroke-width="4"/><path d="M98 168q7-10 14 0q-7 10-14 0z" fill="#e9a93a" stroke="#2a1a12" stroke-width="2.5"/>`;
+ }
+ const dy = temp==='hot'?44:72;
+ const driz = ex.drizzle?`<path d="M58 ${dy}q12-10 24 0t24 0t24 0t24 0" stroke="${ex.drizzleColor}" stroke-width="6" fill="none" stroke-linecap="round"/>`:'';
+ const chips = ex.crunch?`<g fill="#3b2012"><circle cx="78" cy="${dy+2}" r="4.5"/><circle cx="98" cy="${dy-6}" r="4.5"/><circle cx="122" cy="${dy-2}" r="4.5"/><circle cx="140" cy="${dy+4}" r="4"/></g>`:'';
+ const body=`<path d="M44 84h122l-12 108q-2 10-12 10H68q-10 0-12-10z" fill="${ice?'rgba(255,255,255,.35)':'#fff'}" ${S}/>`;
+ const liquid= ice?`<path d="M48 ${temp==='blended'?88:96}h114l-11 92q-1 8-9 8H68q-8 0-9-8z" fill="${c}"/>`:'';
+ const steam = temp==='hot'?`<g class="steam" fill="none" stroke="#f2efe6" stroke-width="5" stroke-linecap="round"><path d="M84 30q-10-12 0-22"/><path d="M106 26q-10-12 0-22"/><path d="M128 30q-10-12 0-22"/></g>`:'';
+ return `<svg viewBox="0 -10 210 230" width="170" height="186" aria-hidden="true">${steam}${straw}${liquid}${foam}${cubes}${body}${sleeve}${lid}${top}${driz}${chips}</svg>`;
+}
+
+function finish(){
+ Q.forEach(q=>{ if(q.when && !q.when()) delete A[q.id]; });
+ const P=pool();
+ const rank=()=>P.map(d=>({d,s:score(d)})).filter(x=>x.s>-900).sort((a,b)=>b.s-a.s);
+ ranked=rank(); window.__relaxed=false;
+ if(!ranked.length){ const t=A.temp; A.temp='any'; ranked=rank(); A.temp=t; window.__relaxed=true; }
+ if(!ranked.length){ view='result'; V().innerHTML=`<div class="slidein"><div class="qhead">${barista()}<div class="bubble"><div class="who">Kuya Joe</div><h2>Hmm, nothing on this menu fits.</h2><p>Every drink on your café's menu clashes with your restrictions. Try adding more drinks to the menu, or use the full menu.</p></div></div><div class="actions"><button class="btn" id="fm">Edit café menu</button><button class="btn paper" id="ff">Use full menu</button></div></div>`; talk(); $('#fm').onclick=renderMenu; $('#ff').onclick=()=>{MENU.on=false;saveMenu();finish();}; return; }
+ showResult(0);
+}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function showResult(i){
+ view='result';
+ const top=ranked[i], r=build(top.d), lvl=A.level;
+ const alts=ranked.filter((_,j)=>j!==i).slice(0,3);
+ const ordNo=String(100+Math.floor(Math.random()*900));
+ const lvlTag=['Newbie-friendly','Casual pick','Suki special','Nerd build'][lvl];
+ V().innerHTML=`
+  <div class="res">
+   <div class="receipt-wrap"><div class="receipt">
+    <h3>THE PERFECT CUP</h3>
+    <div class="c">Kuya Joe's Counter · ${esc(PH[curPhase()].label)}</div>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span>ORDER #${ordNo}</span><span>${clock()}</span></div>
+    <hr>
+    <div class="item">1x ${esc(r.name)}</div>
+    <hr>
+    ${r.recipe.map(([k,v])=>`<div class="row"><span class="k">${k.toUpperCase()}</span><span>${esc(v)}</span></div>`).join('')}
+    <hr>
+    <div style="font-weight:700">SAY THIS AT THE COUNTER:</div>
+    <div class="say" id="sayLine">"${esc(r.orderLine)}"</div>
+    ${lvl<=1?`<div style="font-size:13.5px">NOT AT STARBUCKS? SAY:<br>"${esc(r.anyCafe)}"</div>`:''}
+    <div class="barcode"></div>
+    <div class="c">*** SALAMAT, BALIK KA! ***</div>
+    <div class="copyrow"><button class="btn teal" id="copyBtn">Copy order</button><span class="copymsg" id="copyMsg"></span></div>
+   </div></div>
+
+   <div class="res-right slidein">
+    <span class="lvl">${lvlTag}</span>
+    <div class="cupstage">${cupArt(r)}<div><h2 class="chalkh">${esc(r.name)}</h2><span class="uline"></span><p class="plain">${esc(r.plain)}</p></div></div>
+    ${MENU.on?`<div class="menutag">Picked from your café's menu (${pool().length} drinks)${window.__relaxed?' · closest temperature available':''}</div>`:''}
+    <div class="note"><h4>Why it's your match</h4><ul>${r.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    ${r.notes.length?`<div class="note warn"><h4>Heads up</h4><ul>${r.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    ${r.pro.length?`<div class="note pro"><h4>Pro moves</h4><ul>${r.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+   </div>
+  </div>
+
+  ${alts.length?`<div class="sec"><h3>Not feeling it? Kuya Joe also suggests...</h3><div class="alts">${alts.map(a=>{const j=ranked.indexOf(a); const t=pickTemp(a.d)||Object.keys(a.d.temps)[0]; return `<button class="opt" data-j="${j}"><b>${esc(a.d.temps[t])}</b><small>${esc(a.d.desc)}</small></button>`;}).join('')}</div></div>`:''}
+
+  ${lvl<=1?`<div class="sec"><h3>Menu words, explained</h3><div class="gloss">
+    <div><b>Tall / Grande / Venti</b>Small / medium / large.</div>
+    <div><b>Shot</b>One small serving of espresso. More shots = stronger.</div>
+    <div><b>Pump</b>One squirt of syrup. More pumps = sweeter.</div>
+    <div><b>Frappuccino</b>A blended, icy, milkshake-style drink.</div>
+    <div><b>Cold foam</b>Fluffy whipped milk that floats on iced drinks.</div>
+    <div><b>Decaf / half-caf</b>No caffeine / half the caffeine.</div>
+    <div><b>Blonde espresso</b>Lighter roast: smoother, a bit more caffeine.</div>
+    <div><b>Drizzle</b>Sauce lines on top, caramel or chocolate.</div>
+  </div></div>`:''}
+
+  <div class="actions">
+   <button class="btn brick" id="againBtn">New order</button>
+   <button class="btn paper" id="editBtn">Change my answers</button>
+   ${i!==0?'<button class="btn" id="bestBtn">Back to my #1 match</button>':''}
+  </div>
+  <p class="disclaimer">Drink names follow the Starbucks menu; availability varies by country and season. Allergy notes are general guidance only —<br>always tell your barista about allergies and check the café's own ingredient info.</p>`;
+ window.scrollTo({top:0,behavior:'smooth'});
+ $('#copyBtn').onclick=async()=>{ try{ await navigator.clipboard.writeText(r.orderLine); $('#copyMsg').textContent='Copied!'; }catch(e){ $('#copyMsg').textContent='Copy blocked — select the text instead.'; } };
+ document.querySelectorAll('.alts .opt').forEach(b=>b.onclick=()=>{ Jazz.clink(); showResult(+b.dataset.j); });
+ $('#againBtn').onclick=()=>{ for(const k in A) delete A[k]; step=0; renderQ(); };
+ $('#editBtn').onclick=()=>{ step=0; renderQ(); };
+ const bb=$('#bestBtn'); if(bb) bb.onclick=()=>showResult(0);
+ if(Jazz.on){ const t=Jazz.ctx.currentTime; [72,76,79,84].forEach((m,k)=>Jazz.vibe(t+k*.09,m,.07)); }
+}
+
+/* ================= BOOT ================= */
+wasMobile=isMobile(); fitScene(); applyPhase();
+setInterval(()=>{ if(!manualPhase){ const before=document.body.dataset.phase; if(phaseForHour(new Date().getHours())!==before) applyPhase(); else updateChip(); } },30000);
+renderIntro();
+
+</script>
+<section class="ui-guide" id="guide" aria-label="How it works">
+  <h2>How it works</h2>
+  <p style="margin-bottom:14px">Perfect Cup is a friendly drink-matching quiz set at Kuya Joe’s café counter. Answer questions about what you’re craving, hot or iced, caffeine, sweetness, flavors, milk and size, and get matched with the café drink that fits you best, with notes on how to order it.</p>
+  <ol><li>Step up to the counter and answer the questions one by one.</li><li>Tell it about caffeine, sweetness, milk and anything you need to avoid.</li><li>Get your perfect drink and how to order it, then browse the menu for more.</li></ol>
+  <h2>Questions</h2>
+  <details><summary>Is this from a real café?</summary><p>No. Kuya Joe’s is a made-up counter. The drinks are common café drinks you can order almost anywhere.</p></details><details><summary>Can it handle allergies or dairy-free?</summary><p>Yes, tell it what to avoid and it skips drinks that don’t fit. Always check with the barista.</p></details><details><summary>Is anything saved?</summary><p>Only your menu choices, in this browser.</p></details>
+  <p class="ui-note">Drink suggestions are for fun. Check ingredients with your café if you have allergies.</p>
+</section>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><img src="useful-indeed/logo.svg" alt="useful-indeed logo" width="22" height="22"><span>© <span data-ui-year>2026</span> <b>useful-indeed</b></span></a>
+    <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+    <button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button>
+  </div>
+</footer>
+<script src="useful-indeed/badge.js" defer></script>
+</body>
+</html>
