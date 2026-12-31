@@ -4,6 +4,15 @@ window.USEFUL_VERSION_LOG = {
   "app": "Perfect Cup",
   "entries": [
     {
+      "version": "1.2",
+      "date": "2026-12-31",
+      "notes": [
+        "Brew at home: recipes for six methods, for one to six cups",
+        "A timer that tells you when to pour",
+        "Caffeine count for today"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-04",
       "notes": [
